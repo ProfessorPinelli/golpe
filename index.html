@@ -864,10 +864,14 @@ function fmt0(t){
 /* ===== estado ===== */
 let U=0;const mkI=id=>({u:++U,id,t:false,sus:false});
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const POOL_P='P01 P02 P03 P04 P05 P06 P07 P08 P09 P11 P11 P12 P13 P15 P16 P16 P16 P16 P17 P18 P19 P21 P22 P24 P27 P28 P29 P30 P31 P34 P36 P37 P38 P39 P40 P41 P43 P43 P44 P45 P46 P48 P49 P50 P51 P53 P54 P65 P67 P67 P68 P69 P71 P72 P73 P74 P76 P23 P25 P60 P63 P64 P66 P70'.split(' ');
-const POOL_A='A01 A22 A23 A02 A03 A04 A05 A06 A07 A09 A15 A16 A19 A26 A27 A29 A30 A11 A14 A28 A31 A32 A33 A34 A35 A36 A37 A38 A39 A40 A41 A42 A43 A44 A45 A46 A47 A48 A49 A50 A51 A52 A53 A55'.split(' ');
-const POOL_I=Array.from({length:20},(_,i)=>'I'+String(i+1).padStart(2,'0'));
-const EVENTS='E03 E04 E07 E09 E11 E13 E14 E15 E20 E25 E26 E27 E31 E33 E36 E40 E44 E48 E50 E51 E52 E53 E54 E57 E59 E60 E38 E56'.split(' ');
+Object.assign(D,{"P10": {"n": "Entregadores em Greve", "c": 5, "k": "per", "cl": "COLETIVO", "ap": 2, "de": 3, "co": 7, "tx": "⤵ Ao entrar, cada outro jogador com carta ECONOMIA em campo perde 1 Apoio. (Na Fase 1, a Monarquia perde 2.)", "fl": "A comida esfriou. A paciência também. — Breque dos apps, 2020"}, "P14": {"n": "Sindicalista Combativo", "c": 3, "k": "per", "cl": "MILITANTE", "ap": 1, "de": 2, "co": 5, "tx": "∞ Suas outras cartas MILITANTE têm +1 de Desaprovação.", "fl": "Greve geral! (Assembleia na quarta, se não chover.)"}, "P20": {"n": "General Estrategista", "c": 6, "k": "per", "cl": "MILITAR", "ap": 3, "de": 2, "co": 10, "tx": "⤵ Ao entrar, procure no seu baralho um Personagem MILITAR de custo 3 ou menos e coloque-o em campo, sem efeito de entrada. Embaralhe. ∞ Eventos MILITAR não afetam você.", "fl": "Nunca perdeu uma guerra. Também nunca foi a uma."}, "P26": {"n": "Governador", "c": 6, "k": "per", "cl": "POLÍTICO", "ap": 4, "de": 2, "co": 9, "tx": "⤵ Substituição: ao jogar, você pode pôr um Personagem POLÍTICO seu no fundo do baralho; esta carta custa 2 a menos. ⤵ Ao entrar, ganhe 1 Apoio.", "fl": "Inaugurou a mesma ponte três vezes. Em ano de eleição, quatro."}, "P32": {"n": "Empresário Visionário", "c": 5, "k": "per", "cl": "ECONOMIA", "ap": 2, "de": 2, "co": 9, "tx": "∞ Você pode baixar 1 Energia a mais por turno. ⤵ Ao entrar, procure no seu baralho um Trabalhador Motivado e ponha na mão.", "fl": "Vai revolucionar o mercado com um aplicativo que é um táxi."}, "P33": {"n": "Pesquisador Bolsista", "c": 1, "k": "per", "cl": "CIÊNCIA E TECNOLOGIA", "ap": 1, "de": 0, "co": 3, "tx": "∞ Suas rolagens de carta têm +1 (não vale para golpe nem teste coletivo).", "fl": "Bolsa de R$ 2.200. Descobriu uma vacina. Pediu reajuste."}, "P35": {"n": "Hacker do Interior", "c": 3, "k": "per", "cl": "CIÊNCIA E TECNOLOGIA", "ap": 1, "de": 2, "co": 5, "tx": "⤵ Ao entrar, olhe a mão de um jogador e escolha uma carta que não seja Energia: ela vai para o fundo do baralho dele.", "fl": "Invadiu o Telegram de meia República. Pelo Wi-Fi da padaria. — 2019"}, "P42": {"n": "Sanitarista", "c": 4, "k": "per", "cl": "SAÚDE", "ap": 2, "de": 2, "co": 7, "tx": "⤵ Ao entrar, compre 1 carta. ∞ Eventos SAÚDE não afetam você.", "fl": "Defendeu a ciência na coletiva. Durou 29 dias no cargo."}, "P47": {"n": "Diretora de Escola Pública", "c": 5, "k": "per", "cl": "EDUCAÇÃO", "ap": 2, "de": 2, "co": 8, "tx": "⤵ Ao entrar, procure no seu baralho até 2 Personagens de custo 1 com nomes diferentes e ponha na mão. Embaralhe.", "fl": "Merenda, reforma, conselho tutelar e reunião de pais. Antes das 8h."}, "P52": {"n": "Craque da Seleção", "c": 5, "k": "per", "cl": "CULTURA E ESPORTE", "ap": 3, "de": 2, "co": 9, "tx": "⤵ Ao entrar, ganhe 2 Apoio e cada outro jogador ganha 1 Apoio.", "fl": "Declarou apoio a todos os candidatos. Por via das dúvidas."}, "P55": {"n": "Vidente da Internet", "c": 2, "k": "per", "cl": "COMUNICAÇÃO", "ap": 1, "de": 1, "co": 4, "tx": "⤵ Ao entrar, olhe os 2 próximos Eventos e ponha-os na ordem que quiser. Compre 1 carta.", "fl": "Previu a crise de 2008. Em 2009."}, "P56": {"n": "Marqueteiro", "c": 4, "k": "per", "cl": "COMUNICAÇÃO", "ap": 2, "de": 1, "co": 7, "tx": "↻ Habilidade: gere 2 Energia até o fim do turno. Ela só paga Personagens POLÍTICO ou COMUNICAÇÃO.", "fl": "Transformou um candidato sem voto num meme. O meme ganhou."}, "P57": {"n": "Influenciador Digital", "c": 5, "k": "per", "cl": "COMUNICAÇÃO", "ap": 2, "de": 2, "co": 8, "tx": "⤵ Ao entrar, compre 1 carta. ∞ Suas outras cartas COMUNICAÇÃO produzem +1 Apoio.", "fl": "Publi de bet, de dieta e de fé. Tudo #recebido."}, "P58": {"n": "Repórter Freelancer", "c": 1, "k": "per", "cl": "IMPRENSA", "ap": 0, "de": 1, "co": 3, "tx": "⤵ Ao entrar, olhe a mão de um jogador. Depois, compre 1 carta.", "fl": "Pago por clique. Clicou?"}, "P59": {"n": "Colunista Ácido", "c": 2, "k": "per", "cl": "IMPRENSA", "ap": 0, "de": 2, "co": 4, "tx": "∞ O alvo da Desaprovação desta carta tem −1 nas rolagens de carta até o fim do turno.", "fl": "Odeia todos os governos igualmente. É o último consenso nacional."}, "P61": {"n": "Âncora do Jornal da Noite", "c": 5, "k": "per", "cl": "IMPRENSA", "ap": 3, "de": 2, "co": 9, "tx": "⤵ Ao entrar, role 2d6: 2–6 · Errou o nome do ministro: você perde 1 Apoio. 7–11 · O alvo perde 2 Apoio. 12 · Editorial histórico: o alvo perde 3 Apoio e você ganha 1.", "fl": "Boa noite. (Pausa dramática.) Boa noite."}, "P62": {"n": "Estagiário do Fórum", "c": 1, "k": "per", "cl": "JUDICIÁRIO", "ap": 1, "de": 0, "co": 3, "tx": "⤵ Ao entrar, se houver uma Instituição JUDICIÁRIO na Praça, compre 1 carta.", "fl": "Carimba, grampeia, numera. Às vezes, lê."}, "P75": {"n": "Liderança Indígena", "c": 3, "k": "per", "cl": "MEIO AMBIENTE", "ap": 2, "de": 1, "co": null, "tx": "∞ Não pode ser corrompida. ∞ Quando um Evento MEIO AMBIENTE faria você perder Apoio, você ganha 1 Apoio em vez disso.", "fl": "A floresta não é cenário. É casa."}, "A08": {"n": "Greve Geral", "c": 3, "k": "aca", "tx": "Cada outro jogador vira todas as suas cartas ECONOMIA em campo. O alvo perde 2 Apoio.", "fl": "Parou tudo. Menos o grupo da firma."}, "A10": {"n": "Trending Topics", "c": 2, "k": "aca", "tx": "Escolha uma classe: neste turno, suas cartas dessa classe produzem +1 Apoio.", "fl": "O assunto do dia. Amanhã, ninguém lembra."}, "A17": {"n": "Indicação ao STF", "c": 5, "k": "aca", "tx": "Procure no seu baralho um Personagem JUDICIÁRIO e coloque-o em campo, virado e sem efeito de entrada. Embaralhe.", "fl": "Notável saber jurídico: sabe o telefone de quem indica."}, "A21": {"n": "Tentativa de Golpe", "c": 3, "k": "aca", "tx": "Lance antes de rolar o golpe: seu golpe tem +1 (o total continua limitado a +3).", "fl": "Planejado num grupo de mensagens com nome de churrasco."}, "A25": {"n": "Acordo de Paz", "c": 2, "k": "aca", "tx": "Só em resposta. Lance quando um Evento MILITAR, POLÍTICO ou SEGURANÇA for aberto: anule esse Evento.", "fl": "Assinado com caneta de ouro. A guerra não leu."}, "E01": {"n": "Movimento de Denúncias de Assédio", "y": 2017, "k": "eve", "cl": "CIVIL", "tg": "MISTO", "ls": "Movimento #MeToo, a partir de 2017.", "tx": "Cada jogador com Personagem de Desaprovação 2 ou mais em campo perde 1 Apoio. Neste ano, cartas COMUNICAÇÃO e IMPRENSA produzem +1 Apoio.", "fl": "O silêncio, enfim, saiu do grupo."}, "E02": {"n": "Protestos contra Racismo e Violência Policial", "y": 2020, "k": "eve", "cl": "CIVIL", "tg": "MISTO", "ls": "Protestos de 2020 em dezenas de países.", "tx": "Neste ano, cartas MILITANTE e CIVIL produzem +1 Apoio. Cada jogador com carta SEGURANÇA em campo perde 1 Apoio.", "fl": "Vidas negras importam. Não é slogan; é o mínimo."}, "E05": {"n": "Apagão Global por Falha de Software", "y": 2024, "k": "eve", "cl": "CIÊNCIA E TECNOLOGIA", "tg": "CRISE", "ls": "Falha de atualização que parou aeroportos e bancos, julho de 2024.", "tx": "Cada jogador vira todas as suas cartas COMUNICAÇÃO e ECONOMIA em campo; elas não desviram na próxima Manutenção.", "fl": "Já tentou desligar e ligar o planeta?"}, "E06": {"n": "Escassez de Semicondutores", "y": 2020, "k": "eve", "cl": "CIÊNCIA E TECNOLOGIA", "tg": "CRISE", "ls": "Falta global de chips, 2020–2022.", "tx": "Neste ano, cartas COMUNICAÇÃO e CIÊNCIA E TECNOLOGIA não podem virar para produzir Apoio (só para habilidades).", "fl": "Carro novo: entrega prevista para o próximo governo."}, "E08": {"n": "Popularização da IA Generativa", "y": 2022, "k": "eve", "cl": "CIÊNCIA E TECNOLOGIA", "tg": "MISTO", "ls": "Assistentes de IA abertos ao público, a partir de 2022.", "tx": "Neste ano, cada jogador compra 1 carta extra no início do turno, mas cartas EDUCAÇÃO e IMPRENSA produzem 1 Apoio a menos.", "fl": "A redação nota mil foi escrita em quatro segundos."}, "E10": {"n": "Greve de Entregadores de Aplicativo", "y": 2020, "k": "eve", "cl": "COLETIVO", "tg": "MISTO", "ls": "Breque dos apps, julho de 2020.", "tx": "Neste ano, cartas COLETIVO produzem +1 Apoio; cada jogador com 2 ou mais cartas ECONOMIA em campo perde 1 Apoio.", "fl": "Pedido saiu para entrega. Entregador saiu para a greve."}, "E12": {"n": "Ocupações e Acampamentos de Protesto", "y": 2011, "k": "eve", "cl": "MILITANTE", "tg": "MISTO", "ls": "Occupy Wall Street e os indignados da Espanha, 2011.", "tx": "Neste ano, cartas MILITANTE produzem +1 Apoio; o jogador com mais Apoio vira 1 carta ECONOMIA sua.", "fl": "Barraca, violão e um cartaz que mudou de causa três vezes."}, "E16": {"n": "Desinformação em Massa nas Eleições", "y": 2018, "k": "eve", "cl": "COMUNICAÇÃO", "tg": "CRISE", "ls": "Cambridge Analytica (2018) e disparos em massa por aplicativo.", "tx": "Cada jogador sem carta IMPRENSA ou JUDICIÁRIO em campo perde 2 Apoio.", "fl": "Verdade por uma tarde, desmentida por um mês, compartilhada para sempre."}, "E17": {"n": "Colapso dos Jornais Impressos", "y": 2010, "k": "eve", "cl": "IMPRENSA", "tg": "CRISE", "ls": "Fechamento de jornais ao longo dos anos 2010.", "tx": "Neste ano, cartas IMPRENSA produzem 1 Apoio a menos.", "fl": "Última edição impressa. Embrulhou o peixe com honra."}, "E18": {"n": "Furo Jornalístico Mundial", "y": 2016, "k": "eve", "cl": "IMPRENSA", "tg": "OPORTUNIDADE", "ls": "Panama Papers, 2016.", "tx": "Cada jogador com carta IMPRENSA em campo ganha 2 Apoio e pode olhar 1 carta da mão de outro jogador.", "fl": "Offshore no Panamá: a nova casa de praia."}, "E19": {"n": "Vaza Jato", "y": 2019, "k": "eve", "cl": "IMPRENSA", "tg": "CRISE", "ls": "— a mensagem que derrubou mais que um processo.” Mensagens vazadas da força-tarefa da Lava Jato, 2019.", "tx": "Cada jogador perde 1 Apoio por Personagem JUDICIÁRIO em campo (máx. 2); quem tiver carta IMPRENSA ganha 1.", "fl": "Kd vc?"}, "E21": {"n": "Escândalo na Cúpula do Futebol", "y": 2015, "k": "eve", "cl": "CULTURA E ESPORTE", "tg": "CRISE", "ls": "Prisões de dirigentes da FIFA, 2015.", "tx": "Cada jogador perde 1 Apoio por carta CULTURA E ESPORTE em campo (máx. 2).", "fl": "Saíram do hotel de luxo de roupão e algema."}, "E22": {"n": "Exposição de Arte Polêmica", "y": 2017, "k": "eve", "cl": "CULTURA E ESPORTE", "tg": "MISTO", "ls": "Polêmica da mostra Queermuseu, 2017.", "tx": "Cada jogador com carta CULTURA E ESPORTE em campo ganha 2 Apoio; o jogador com mais cartas POLÍTICO perde 1.", "fl": "Ninguém viu a exposição. Todos viram o vídeo sobre a exposição."}, "E23": {"n": "Fenômeno de Bilheteria", "y": 2023, "k": "eve", "cl": "CULTURA E ESPORTE", "tg": "OPORTUNIDADE", "ls": "Sucessos de bilheteria nacionais e “Barbenheimer”, 2023.", "tx": "Cada jogador ganha 1 Apoio por carta CULTURA E ESPORTE em campo (máx. 3); neste ano, cartas COMUNICAÇÃO produzem +1 Apoio.", "fl": "Fila no cinema. No cinema! Em 2023!"}, "E24": {"n": "Incêndio no Museu Nacional", "y": 2018, "k": "eve", "cl": "CULTURA E ESPORTE", "tg": "MISTO", "ls": "Incêndio no Museu Nacional do Rio de Janeiro, 2018.", "tx": "Todos ganham 1 Apoio pela comoção; quem tiver Instituição CULTURA E ESPORTE ajudada por si perde 2.", "fl": "Duzentos anos de história. Orçamento de manutenção: um extintor."}, "E28": {"n": "PIX", "y": 2020, "k": "eve", "cl": "ECONOMIA", "tg": "OPORTUNIDADE", "ls": "Lançamento do Pix, novembro de 2020.", "tx": "Neste ano, cartas ECONOMIA custam 1 Energia a menos (mínimo 1) e cada jogador com carta ECONOMIA em campo ganha 1 Apoio.", "fl": "Me manda um Pix? — frase oficial da nação."}, "E29": {"n": "Quebra de Bancos Regionais", "y": 2023, "k": "eve", "cl": "ECONOMIA", "tg": "CRISE", "ls": "Falência de bancos nos EUA e na Suíça, 2023.", "tx": "Cada jogador com 2 ou mais cartas ECONOMIA em campo perde 2 Apoio e descarta 1 carta da mão.", "fl": "Banco quebrou numa sexta. O tweet, numa quinta."}, "E30": {"n": "Reformas de Austeridade", "y": 2016, "k": "eve", "cl": "ECONOMIA", "tg": "MISTO", "ls": "Teto de gastos e reformas fiscais, 2016–2019.", "tx": "Cada jogador perde 1 Apoio por carta COLETIVO em campo (máx. 2), mas compra 1 carta.", "fl": "Corta daqui, corta dali. O cafezinho do gabinete ficou."}, "E32": {"n": "Má Colheita", "y": 2021, "k": "eve", "cl": "ECONOMIA", "tg": "CRISE", "ls": "Seca e geadas nas lavouras e alta dos alimentos, 2021.", "tx": "Neste ano, cartas ECONOMIA custam +1 Energia. Quem não tiver carta COLETIVO em campo perde 1 Apoio.", "fl": "O tomate subiu. O chuchu subiu. Só o salário ficou."}, "E34": {"n": "Crise Energética", "y": 2020, "k": "eve", "cl": "ECONOMIA", "tg": "CRISE", "ls": "Apagão no Amapá (2020) e crise hídrica nas hidrelétricas (2021).", "tx": "Cada jogador vira até 3 cartas de Energia suas; elas ficam viradas até o fim do ano.", "fl": "Vinte e dois dias sem luz. A vela virou artigo de luxo."}, "E35": {"n": "Fechamento de Escolas e Ensino Remoto", "y": 2020, "k": "eve", "cl": "EDUCAÇÃO", "tg": "CRISE", "ls": "Por dois anos.” Escolas fechadas durante a Covid-19, 2020–2021.", "tx": "Neste ano, cartas EDUCAÇÃO não podem virar; cada jogador sem carta CIÊNCIA E TECNOLOGIA em campo perde 1 Apoio.", "fl": "Professor, a câmera do meu filho quebrou."}, "E37": {"n": "Ocupações de Escolas", "y": 2015, "k": "eve", "cl": "EDUCAÇÃO", "tg": "MISTO", "ls": "Ocupações de escolas por estudantes, 2015–2016.", "tx": "Neste ano, cartas EDUCAÇÃO produzem +1 Apoio e cartas POLÍTICO produzem 1 a menos.", "fl": "Ocuparam a escola e consertaram o banheiro. Em uma semana."}, "E39": {"n": "Julgamento Histórico no Supremo", "y": 2012, "k": "eve", "cl": "JUDICIÁRIO", "tg": "OPORTUNIDADE", "ls": "Julgamento do Mensalão, 2012.", "tx": "Cada jogador com carta JUDICIÁRIO em campo escolhe 1 carta de outro jogador: ela vira e não desvira na próxima Manutenção.", "fl": "Transmitido ao vivo. Mais audiência que a novela."}, "E41": {"n": "Crise Hídrica e Racionamento", "y": 2014, "k": "eve", "cl": "MEIO AMBIENTE", "tg": "CRISE", "ls": "Crise hídrica de São Paulo, 2014–2015.", "tx": "No início do seu turno, cada jogador vira 1 carta de Energia sem usá-la (1 Energia a menos por turno neste ano).", "fl": "Banho de três minutos, com cronômetro e plateia."}, "E42": {"n": "Enchentes no Rio Grande do Sul", "y": 2024, "k": "eve", "cl": "MEIO AMBIENTE", "tg": "CRISE", "ls": "Enchentes no Rio Grande do Sul, abril e maio de 2024.", "tx": "Cada jogador perde 2 Apoio e uma carta de Energia sua fica virada durante todo o ano.", "fl": "O país inteiro mandou água mineral, colchão e voluntário de jet ski."}, "E43": {"n": "Queimadas Históricas", "y": 2019, "k": "eve", "cl": "MEIO AMBIENTE", "tg": "CRISE", "ls": "Amazônia (2019), Pantanal (2020) e o “dia que virou noite” em São Paulo.", "tx": "Cada jogador põe 1 Energia da mão no fundo do baralho; quem não tiver perde 1 Apoio.", "fl": "Às três da tarde, São Paulo acendeu os postes."}, "E45": {"n": "Rompimento de Barragem", "y": 2015, "k": "eve", "cl": "MEIO AMBIENTE", "tg": "CRISE", "ls": "Mariana (2015) e Brumadinho (2019).", "tx": "Cada jogador com carta ECONOMIA em campo perde 3 Apoio; os demais perdem 1.", "fl": "A empresa lamentou profundamente. Depois recorreu."}, "E46": {"n": "Golpe Militar em Outro País", "y": 2021, "k": "eve", "cl": "MILITAR", "tg": "MISTO", "ls": "Mianmar (2021) e Níger (2023).", "tx": "Neste ano, cartas MILITAR produzem +1 Apoio, mas cartas POLÍTICO e JUDICIÁRIO produzem 1 a menos.", "fl": "Lá fora, tanques. Aqui, gente com ideia."}, "E47": {"n": "Guerra na Europa Oriental", "y": 2022, "k": "eve", "cl": "MILITAR", "tg": "CRISE", "ls": "Invasão da Ucrânia, fevereiro de 2022.", "tx": "Cada jogador perde 2 Apoio e tem 1 Energia a menos disponível a cada turno neste ano.", "fl": "O trigo subiu, o gás subiu e o pão francês virou francês mesmo."}, "E49": {"n": "Acampamentos na Frente dos Quartéis", "y": 2022, "k": "eve", "cl": "MILITAR", "tg": "MISTO", "ls": "Acampamentos diante de quartéis, novembro de 2022 a janeiro de 2023.", "tx": "Neste ano, cartas MILITANTE e MILITAR produzem +1 Apoio; cartas POLÍTICO produzem 1 a menos.", "fl": "Teve oração pro pneu, continência pro caminhão e pedido de socorro aos ETs."}, "E55": {"n": "Sanções a Regimes Autoritários", "y": 2021, "k": "eve", "cl": "POLÍTICO", "tg": "OPORTUNIDADE", "ls": "Sanções a Mianmar (2021) e à Rússia (2022).", "tx": "Cada jogador que não for golpista ganha 2 Apoio. Se não houver golpista, descarte esta carta e abra outra.", "fl": "Congelaram o iate. O oligarca foi de jatinho."}, "E58": {"n": "Impeachment Presidencial", "y": 2016, "k": "eve", "cl": "POLÍTICO", "tg": "MISTO", "ls": "Impeachment presidencial de 2016.", "tx": "O jogador com mais Apoio perde 3; cada jogador com carta POLÍTICO ou JUDICIÁRIO em campo ganha 1.", "fl": "Votos pela família, pela tia, pelo cachorro e pelos corretores de seguro."}, "PER-002": {"n": "Canal Tradicional de Televisão", "c": 7, "k": "per", "cl": "CIVIL", "ap": 4, "de": 3, "co": 10, "tx": "↻ Habilidade: role 2d6: 2–6 · Difamação: O alvo perde 2 Apoio. 7–11 · Novela das nove: Ganhe 2 Apoio. 12 · Plantão urgente: Ganhe 2 Apoio e olhe o próximo Evento.", "fl": "Interrompemos a programação para mostrar o que você já viu na internet."}, "PER-003": {"n": "Cidadão Consciente", "c": 2, "k": "per", "cl": "CIVIL", "ap": 1, "de": 1, "co": 4, "tx": "⤵ Ao entrar, se a Monarquia ainda estiver de pé, ela perde 1 Apoio. Se não, ganhe 1 Apoio.", "fl": "Separa o lixo, lê a bula e confere a fonte antes de encaminhar."}, "PER-008": {"n": "Filósofo Contemporâneo", "c": 4, "k": "per", "cl": "CIVIL", "ap": 2, "de": 2, "co": 7, "tx": "⤵ Ao entrar, compre 2 cartas e ponha 1 carta da mão no fundo do baralho.", "fl": "Tudo é líquido. Inclusive o meu salário."}, "PER-015": {"n": "Estudantes Revoltados", "c": 4, "k": "per", "cl": "COLETIVO", "ap": 2, "de": 2, "co": 6, "tx": "↻ Habilidade: role 2d6: 2–6 · Juventude empolgada: É bonito, mas nada acontece. 7–11 · Gere 2 Energia até o fim do turno. 12 · Gere 4 Energia até o fim do turno. Ela só paga cartas EDUCAÇÃO ou COLETIVO.", "fl": "Não sabem direito contra o quê, mas sabem que é contra."}, "PER-017": {"n": "Povo", "c": 2, "k": "per", "cl": "COLETIVO", "ap": 1, "de": 1, "co": 4, "tx": "⤵ Ao entrar, até o fim do turno, suas rolagens têm +1 (vale para o teste coletivo, não para o golpe).", "fl": "Chegou sem convite, sem crachá e sem hora pra ir embora."}, "PER-018": {"n": "Ambientalista Radical", "c": 3, "k": "per", "cl": "MEIO AMBIENTE", "ap": 1, "de": 2, "co": 5, "tx": "↻ Habilidade: role 2d6: 2–6 · Colou a mão num quadro famoso: Você perde 1 Apoio. 7–11 · Um jogador alvo com carta ECONOMIA em campo perde 2 Apoio. 12 · Cada jogador com carta ECONOMIA em campo perde 1 Apoio.", "fl": "Abrace uma árvore. Se não der, acorrente-se nela."}, "PER-020": {"n": "Blogueiro Independente", "c": 1, "k": "per", "cl": "MILITANTE", "ap": 0, "de": 1, "co": 3, "tx": "∞ Enquanto você não tiver carta IMPRENSA em campo, esta carta tem +1 de Desaprovação.", "fl": "Furo exclusivo: 12 visualizações, 11 da minha mãe."}, "PER-022": {"n": "Crítico Implacável", "c": 2, "k": "per", "cl": "CULTURA E ESPORTE", "ap": 0, "de": 2, "co": 4, "tx": "∞ Personagens CULTURA E ESPORTE dos outros jogadores produzem 1 Apoio a menos.", "fl": "Não vi e não gostei."}, "PER-023": {"n": "Economista Ortodoxo", "c": 3, "k": "per", "cl": "ECONOMIA", "ap": 1, "de": 2, "co": 5, "tx": "⤵ Ao entrar, um jogador alvo perde 1 Apoio por carta COLETIVO que tiver em campo (máx. 2).", "fl": "O mercado é racional. Quem não é, é o povo."}, "PER-032": {"n": "Economista", "c": 2, "k": "per", "cl": "ECONOMIA", "ap": 1, "de": 1, "co": 4, "tx": "⤵ Ao entrar, role 2d6: 2–6 · Previsão furada: Você perde 1 Apoio. 7–11 · Acertou por acaso: Compre 1 carta. 12 · Previu a crise: Olhe os 2 próximos Eventos e compre 2 cartas.", "fl": "Duas mãos, três opiniões e nenhuma certeza."}, "PER-034": {"n": "Economista Heterodoxo", "c": 3, "k": "per", "cl": "EDUCAÇÃO", "ap": 1, "de": 2, "co": 5, "tx": "⤵ Ao entrar, se você tiver carta COLETIVO em campo, ganhe 2 Apoio. ∞ Quando um Evento ECONOMIA faria você perder Apoio, perca 1 a menos.", "fl": "A crise é uma oportunidade. De escrever mais um livro sobre a crise."}, "PER-038": {"n": "Imprensa Livre", "c": 5, "k": "per", "cl": "IMPRENSA", "ap": 4, "de": 1, "co": 8, "tx": "∞ Seus outros Personagens IMPRENSA não podem ser corrompidos.", "fl": "Publica o que o poder quer esconder. E o que o anunciante não quer ler."}, "PER-040": {"n": "Delator Premiado", "c": 2, "k": "per", "cl": "JUDICIÁRIO", "ap": 1, "de": 1, "co": 3, "tx": "⤵ Ao entrar, um jogador alvo perde 1 Apoio por carta corrompida que tiver em campo (máx. 2).", "fl": "Conto tudo. Inclusive o que não aconteceu."}, "PER-041": {"n": "Delegado Linha-Dura", "c": 4, "k": "per", "cl": "JUDICIÁRIO", "ap": 2, "de": 2, "co": 6, "tx": "⤵ Ao entrar, um Personagem corrompido alvo volta para a mão de quem o perdeu.", "fl": "Primeiro a algema, depois a pergunta."}, "PER-048": {"n": "Jornalista Falido", "c": 1, "k": "per", "cl": "CIVIL", "ap": 0, "de": 1, "co": 2, "tx": "⤵ Ao entrar, se você tiver carta IMPRENSA em campo, compre 1 carta.", "fl": "Fui demitido por e-mail. O e-mail tinha erro de português."}, "PER-049": {"n": "Assessor nos Bastidores", "c": 2, "k": "per", "cl": "POLÍTICO", "ap": 0, "de": 1, "co": 4, "tx": "↻ Habilidade: neste turno, sua próxima Corrupção custa 2 a menos.", "fl": "Ele não aparece na foto. Ele escolhe quem aparece."}, "PER-054": {"n": "Diplomata Conciliador", "c": 5, "k": "per", "cl": "POLÍTICO", "ap": 2, "de": 2, "co": 7, "tx": "⤵ Ao entrar, escolha dois outros jogadores. Os dois rolam 2d6: quem tirar mais ganha 2 Apoio e o outro perde 2 (empate: ninguém). Você ganha 1 Apoio.", "fl": "Todos têm razão. Principalmente quem paga o jantar."}, "PER-055": {"n": "Embaixador", "c": 3, "k": "per", "cl": "POLÍTICO", "ap": 2, "de": 1, "co": 5, "tx": "∞ Quando um Evento POLÍTICO ou MILITAR faria você perder Apoio, perca 1 a menos.", "fl": "Imunidade diplomática, inclusive à realidade."}, "PER-057": {"n": "Ministro de Minas e Energia", "c": 5, "k": "per", "cl": "POLÍTICO", "ap": 2, "de": 2, "co": 7, "tx": "⤵ Ao entrar, procure no seu baralho uma Energia e coloque-a em campo, desvirada. Embaralhe. ∞ Enquanto você tiver 6 ou mais Energias em campo, esta carta não pode ser corrompida.", "fl": "Pra cada apagão, uma térmica. Pra cada térmica, um aliado."}, "PER-058": {"n": "Atleta Incentivado", "c": 4, "k": "per", "cl": "CULTURA E ESPORTE", "ap": 2, "de": 1, "co": 6, "tx": "⤵ Ao entrar, ganhe 1 Apoio. ∞ Enquanto houver uma Instituição CULTURA E ESPORTE com reforço na Praça, não pode ser corrompido.", "fl": "Bolsa Atleta no peito, patrocínio de bet na camisa."}, "PER-059": {"n": "Estudante Engajado", "c": 1, "k": "per", "cl": "EDUCAÇÃO", "ap": 1, "de": 0, "co": 3, "tx": "⤵ Ao entrar, gere 1 Energia até o fim do turno.", "fl": "Tem reunião do DCE, do coletivo e da monitoria. Ao mesmo tempo."}, "PER-060": {"n": "Influenciador Sensacionalista", "c": 3, "k": "per", "cl": "COMUNICAÇÃO", "ap": 1, "de": 2, "co": 5, "tx": "⤵ Ao entrar, role 2d6: 2–6 · Processado: Você perde 2 Apoio. 7–11 · O alvo perde 2 Apoio. 12 · Cada outro jogador perde 1 Apoio.", "fl": "Você não vai acreditar no que aconteceu (nem deveria)."}, "PER-061": {"n": "Intelectual Cético", "c": 2, "k": "per", "cl": "CIÊNCIA E TECNOLOGIA", "ap": 0, "de": 2, "co": 4, "tx": "↻ Habilidade: olhe o próximo Evento. Se for de Crise, você pode pô-lo embaixo do monte de Eventos.", "fl": "Duvido. Mas manda a referência."}, "PER-062": {"n": "Jornalista Livre", "c": 3, "k": "per", "cl": "COLETIVO", "ap": 2, "de": 1, "co": 5, "tx": "↻ Habilidade (transmissão ao vivo): neste turno, seus outros Personagens COLETIVO e MILITANTE produzem +1 Apoio.", "fl": "Celular na mão, bateria em 4% e a verdade em tempo real."}, "PER-064": {"n": "Jurista Renomado", "c": 3, "k": "per", "cl": "JUDICIÁRIO", "ap": 1, "de": 2, "co": 6, "tx": "⤵ Ao entrar, compre 1 carta por Instituição JUDICIÁRIO na Praça (máx. 2).", "fl": "Depende. (Honorários a combinar.)"}, "PER-065": {"n": "Líder", "c": 6, "k": "per", "cl": "MILITANTE", "ap": 3, "de": 3, "co": 9, "tx": "∞ Suas outras cartas MILITANTE e COLETIVO têm +1 de Desaprovação.", "fl": "Não pediu para ser líder. Só não largou mais o microfone."}, "PER-066": {"n": "Líder Comunitário Nato", "c": 3, "k": "per", "cl": "COLETIVO", "ap": 2, "de": 1, "co": 5, "tx": "⤵ Ao entrar, procure no seu baralho um Personagem COLETIVO de custo 2 ou menos e ponha na mão. Embaralhe.", "fl": "Resolve o buraco da rua antes de a prefeitura achar o buraco."}, "PER-068": {"n": "Lobista Influente", "c": 4, "k": "per", "cl": "ECONOMIA", "ap": 2, "de": 1, "co": 7, "tx": "↻ Habilidade: compre 1 carta. Se for um Personagem POLÍTICO, você pode jogá-lo agora pagando 1 Energia a menos.", "fl": "Não compro políticos. Faço assinatura mensal."}, "PER-070": {"n": "Matéria Falsa", "c": 1, "k": "aca", "tx": "Um Personagem alvo fica suspeito: não desvira na próxima Manutenção do dono.", "fl": ""}, "PER-074": {"n": "Miliciano Territorial", "c": 3, "k": "per", "cl": "SEGURANÇA", "ap": 2, "de": 1, "co": 5, "tx": "↻ Habilidade (taxa de proteção): um jogador alvo com carta CIVIL em campo escolhe: dá 1 Apoio a você ou vira 1 carta CIVIL dele.", "fl": "Segurança, gás, internet e voto. Tudo no mesmo boleto."}, "PER-078": {"n": "Ministra da Saúde", "c": 4, "k": "per", "cl": "SAÚDE", "ap": 2, "de": 2, "co": 7, "tx": "∞ Quando um Evento SAÚDE faria você perder Apoio, perca 2 a menos.", "fl": "Vacina no braço, comida no prato e coletiva todo dia às 18h."}, "PER-081": {"n": "Ministro Técnico", "c": 3, "k": "per", "cl": "CIÊNCIA E TECNOLOGIA", "ap": 1, "de": 1, "co": 6, "tx": "⤵ Ao entrar, escolha uma classe. Neste ano, quando um Evento dessa classe faria você perder Apoio, perca 2 a menos.", "fl": "Não tenho partido. Tenho planilha."}, "PER-083": {"n": "Padre Progressista", "c": 2, "k": "per", "cl": "MILITANTE", "ap": 1, "de": 1, "co": 4, "tx": "↻ Habilidade (pastoral): ganhe 1 Apoio por carta COLETIVO sua em campo (máx. 2).", "fl": "Reza o terço e o regimento da assembleia."}, "PER-085": {"n": "Pastor Carismático", "c": 4, "k": "per", "cl": "CULTURA E ESPORTE", "ap": 2, "de": 2, "co": 6, "tx": "⤵ Ao entrar (dízimo), cada jogador com carta CIVIL em campo dá 1 Apoio a você (máx. 3).", "fl": "Deus é fiel. O PIX também."}, "PER-088": {"n": "Podcast", "c": 4, "k": "per", "cl": "CULTURA E ESPORTE", "ap": 2, "de": 2, "co": 6, "tx": "↻ Habilidade (episódio com convidado): escolha outro jogador. Vocês dois ganham 1 Apoio e você compra 1 carta.", "fl": "Episódio 347: três homens discutem por quatro horas um assunto que nenhum deles estudou."}, "PER-091": {"n": "Político Ficha-Limpa", "c": 3, "k": "per", "cl": "POLÍTICO", "ap": 1, "de": 1, "co": null, "tx": "∞ Não pode ser corrompido. ⤵ Ao entrar, cada jogador com Personagem POLÍTICO corrompido em campo perde 1 Apoio.", "fl": "Raro como cometa e mais vigiado que celebridade."}, "PER-093": {"n": "Prefeituras e Câmaras Municipais", "c": 4, "k": "per", "cl": "POLÍTICO", "ap": 2, "de": 1, "co": 6, "tx": "∞ Seus outros Personagens POLÍTICO de custo 2 ou menos produzem +1 Apoio.", "fl": "Onde a emenda vira asfalto e o asfalto vira campanha."}, "PER-094": {"n": "Presidente", "c": 7, "k": "per", "cl": "POLÍTICO", "ap": 4, "de": 2, "co": 11, "tx": "∞ Enquanto esta carta estiver desvirada, seu golpe tem +1 (conta dentro do limite de ±3 das Instituições).", "fl": "A faixa é bonita. O que vem com ela, nem tanto."}, "PER-101": {"n": "Ruralista Tradicional", "c": 3, "k": "per", "cl": "ECONOMIA", "ap": 2, "de": 1, "co": 5, "tx": "⤵ Ao entrar, um jogador alvo com carta MEIO AMBIENTE em campo perde 2 Apoio. (Na Fase 1, a Monarquia perde 2.)", "fl": "O boi também é ambientalista: só come capim."}, "PER-103": {"n": "Servidor Público Honesto", "c": 2, "k": "per", "cl": "CIVIL", "ap": 1, "de": 1, "co": null, "tx": "∞ Não pode ser corrompido.", "fl": "Bate ponto, atende bem e ainda devolve o troco do cafezinho."}, "PER-104": {"n": "Sicário", "c": 4, "k": "per", "cl": "SEGURANÇA", "ap": 1, "de": 2, "co": 5, "tx": "⤵ Ao entrar, um Personagem alvo de custo 2 ou menos sai do jogo.", "fl": "Não pergunta o nome. Pergunta o endereço."}, "PER-108": {"n": "Trabalhador Exausto", "c": 1, "k": "per", "cl": "CIVIL", "ap": 1, "de": 1, "co": 3, "tx": "Sem habilidade: não tem energia nem pra isso.", "fl": "Quatro horas de ônibus, oito de serviço e um áudio de três minutos do chefe."}, "PER-110": {"n": "Traficante Local", "c": 2, "k": "per", "cl": "SEGURANÇA", "ap": 2, "de": 0, "co": 3, "tx": "⤵ Ao entrar, um jogador alvo com carta SEGURANÇA em campo perde 1 Apoio. Se ninguém tiver, ganhe 1 Apoio.", "fl": "Plano de carreira, hierarquia e meta mensal. Só falta a carteira assinada."}, "PER-114": {"n": "Voluntário Anônimo", "c": 1, "k": "per", "cl": "SAÚDE", "ap": 1, "de": 0, "co": null, "tx": "∞ Não pode ser corrompido. ⤵ Ao entrar, o jogador com menos Apoio ganha 1 Apoio.", "fl": "Ninguém sabe o nome dele. Todo mundo sabe onde ele estava na enchente."}, "ACA-001": {"n": "Engajamento Político", "c": 1, "k": "aca", "tx": "Desvire um Personagem CIVIL seu.", "fl": ""}, "ACA-003": {"n": "Referendo Popular", "c": 3, "k": "aca", "tx": "Todos votam juntos, polegar para cima ou para baixo. Se a maioria votar sim, cada jogador ganha 1 Apoio e você ganha 2 a mais. Se não, você perde 1 Apoio.", "fl": ""}, "ACA-009": {"n": "Protestos Massivos nas Ruas", "c": 3, "k": "aca", "tx": "O alvo perde 1 Apoio por carta COLETIVO ou MILITANTE sua em campo (mín. 1, máx. 3). Na Fase 1, a Monarquia perde 3.", "fl": ""}, "ACA-017": {"n": "Filme Propaganda", "c": 2, "k": "aca", "tx": "Ganhe 2 Apoio. Se você tiver carta CULTURA E ESPORTE em campo, olhe o próximo Evento.", "fl": ""}, "ACA-021": {"n": "Acordo Comercial", "c": 2, "k": "aca", "tx": "Você e outro jogador à sua escolha compram 1 carta cada. Ganhe 1 Apoio por carta ECONOMIA sua em campo (máx. 2).", "fl": ""}, "ACA-022": {"n": "Agências Reguladoras (Anvisa, Anatel, Aneel)", "c": 2, "k": "aca", "tx": "Escolha uma classe. Até o fim do turno, Personagens dessa classe não podem usar habilidades (↻).", "fl": ""}, "ACA-023": {"n": "Embargo Econômico", "c": 3, "k": "aca", "tx": "O jogador alvo vira 2 cartas de Energia dele. Elas não desviram na próxima Manutenção.", "fl": ""}, "ACA-027": {"n": "Gentrificação", "c": 2, "k": "aca", "tx": "Um Personagem CIVIL alvo vai para o fundo do baralho do dono.", "fl": ""}, "ACA-030": {"n": "Reforma Tributária Aprovada", "c": 3, "k": "aca", "tx": "Neste ano, entrar em campo e reforçar Instituições custa 1 Energia a menos. Compre 1 carta.", "fl": ""}, "ACA-033": {"n": "Documentário Denúncia", "c": 3, "k": "aca", "tx": "Um Personagem corrompido alvo volta para o campo de quem o perdeu, virado.", "fl": ""}, "ACA-034": {"n": "Nota da Imprensa", "c": 1, "k": "aca", "tx": "Só em resposta. Anule a perda de Apoio que a carta no topo da pilha faria você sofrer.", "fl": ""}, "ACA-038": {"n": "Greve de Fome", "c": 1, "k": "aca", "tx": "Você perde 1 Apoio. O alvo perde 3 Apoio. (Na Fase 1, a Monarquia perde 3.)", "fl": ""}, "ACA-039": {"n": "Ocupação de Prédios Públicos", "c": 3, "k": "aca", "tx": "Uma Instituição alvo na Praça perde 1 nível de reforço. Se você tiver carta MILITANTE em campo, ganhe 1 Apoio.", "fl": ""}, "ACA-040": {"n": "Panfletagem nas Ruas", "c": 1, "k": "aca", "tx": "O alvo perde 1 Apoio. Se você tiver carta MILITANTE em campo, compre 1 carta.", "fl": ""}, "ACA-041": {"n": "Acordo de Paz Histórico", "c": 3, "k": "aca", "tx": "Até o fim do turno, nenhum jogador pode fazer outro jogador perder Apoio. Compre 1 carta.", "fl": ""}, "ACA-043": {"n": "Aprovação de Lei", "c": 4, "k": "aca", "tx": "Uma Instituição POLÍTICO ou JUDICIÁRIO na Praça ganha 1 nível de reforço, sem custo.", "fl": ""}, "ACA-054": {"n": "Renúncia ao Cargo", "c": 1, "k": "aca", "tx": "Ponha um Personagem POLÍTICO seu no fundo do baralho e ganhe Apoio igual ao custo dele (máx. 4).", "fl": ""}, "ACA-061": {"n": "Chuva de Like", "c": 1, "k": "aca", "tx": "Ganhe 1 Apoio por carta COMUNICAÇÃO sua em campo (máx. 3).", "fl": ""}, "ACA-062": {"n": "COP do Clima", "c": 2, "k": "aca", "tx": "Cada jogador com carta MEIO AMBIENTE em campo ganha 1 Apoio, e você ganha 2 a mais. Cada jogador com 2 ou mais cartas ECONOMIA em campo perde 1 Apoio.", "fl": ""}, "ACA-063": {"n": "Encontro de Países Emergentes", "c": 2, "k": "aca", "tx": "Você e o jogador com menos Apoio rolam 2d6 e somam. Com 14 ou mais, os dois ganham 3 Apoio. Se não, os dois ganham 1.", "fl": ""}, "ACA-064": {"n": "Encontro Multilateral de Potências", "c": 3, "k": "aca", "tx": "Role 2d6. 2–5 · Saiu enfraquecido da reunião: Você perde 2 Apoio. 6–11 · Acordo de benefício mútuo: Ganhe 2 Apoio. 12 · Sucesso estrondoso: Todos ganham 2 Apoio e você compra 1 carta.", "fl": ""}, "ACA-065": {"n": "Fofoca de Presidente", "c": 1, "k": "aca", "tx": "O alvo perde 1 Apoio por Personagem POLÍTICO desvirado que tiver em campo (máx. 2).", "fl": ""}, "ACA-067": {"n": "Live Conjunta", "c": 3, "k": "aca", "tx": "Se você tiver 2 ou mais cartas COMUNICAÇÃO em campo, ganhe 3 Apoio. Se não, ganhe 1. Outro jogador à sua escolha ganha 1 Apoio.", "fl": ""}, "ACA-068": {"n": "Notícia Internacional", "c": 1, "k": "aca", "tx": "Olhe os 2 próximos Eventos e ponha-os na ordem que quiser.", "fl": ""}, "ACA-069": {"n": "Prefeito", "c": 3, "k": "per", "cl": "POLÍTICO", "ap": 2, "de": 1, "co": 5, "tx": "∞ Seus Personagens CIVIL e COLETIVO custam 1 Energia a menos (mínimo 1).", "fl": "Inaugurou a mesma praça três vezes. Cada vez com uma placa nova."}, "ACA-070": {"n": "Reunião do G20", "c": 3, "k": "aca", "tx": "Cada jogador com carta ECONOMIA ou POLÍTICO em campo compra 1 carta. Você compra 2.", "fl": ""}, "ACA-071": {"n": "Reunião do G7", "c": 3, "k": "aca", "tx": "Você e o jogador com mais Apoio ganham 2 Apoio cada. Os outros perdem 1.", "fl": ""}, "ACA-072": {"n": "Nota de Repúdio", "c": 1, "k": "aca", "tx": "Ganhe 1 Apoio. Se outro jogador lançou uma Ação neste turno, ganhe 2.", "fl": ""}, "EVE-001": {"n": "Morte de Monarca de Longo Reinado", "y": 2022, "k": "eve", "cl": "CIVIL", "tg": "MISTO", "ls": "Morte da rainha Elizabeth II, setembro de 2022, e comoção mundial.", "tx": "Se a Monarquia ainda estiver de pé, ela recupera 2 de Apoio. Se não, cada jogador ganha 1 Apoio por carta CIVIL em campo (máx. 2).", "fl": ""}, "EVE-004": {"n": "Acidente Nuclear após Tsunami", "y": 2011, "k": "eve", "cl": "CIÊNCIA E TECNOLOGIA", "tg": "CRISE", "ls": "Terremoto e tsunami no Japão e acidente na usina de Fukushima Daiichi, março de 2011.", "tx": "Cada jogador escolhe: perde 2 Apoio ou põe no fundo do baralho a carta de maior custo que tiver em campo.", "fl": ""}, "EVE-008": {"n": "Boom Tecnológico", "y": 2023, "k": "eve", "cl": "CIÊNCIA E TECNOLOGIA", "tg": "OPORTUNIDADE", "ls": "Corrida das grandes empresas de tecnologia pela inteligência artificial, 2023.", "tx": "Cada jogador compra 1 carta por carta CIÊNCIA E TECNOLOGIA em campo (máx. 2).", "fl": ""}, "EVE-009": {"n": "Descoberta Científica Revolucionária", "y": 2020, "k": "eve", "cl": "SAÚDE", "tg": "OPORTUNIDADE", "ls": "Vacinas de RNA mensageiro desenvolvidas em menos de um ano, 2020.", "tx": "Cada jogador com carta CIÊNCIA E TECNOLOGIA ou SAÚDE em campo ganha 2 Apoio.", "fl": ""}, "EVE-013": {"n": "Primeiras Imagens do Telescópio James Webb", "y": 2022, "k": "eve", "cl": "CIÊNCIA E TECNOLOGIA", "tg": "OPORTUNIDADE", "ls": "Divulgação das primeiras imagens do telescópio, julho de 2022.", "tx": "Neste ano, no início do seu turno, cada jogador pode olhar o próximo Evento.", "fl": ""}, "EVE-018": {"n": "Deepfake Viral", "y": 2024, "k": "eve", "cl": "COMUNICAÇÃO", "tg": "CRISE", "ls": "Vídeos falsos feitos com IA em campanhas políticas e golpes, 2018–2024.", "tx": "O jogador à esquerda de cada jogador escolhe 1 Personagem dele em campo: ele fica suspeito (não produz Apoio nem usa habilidades) neste ano.", "fl": ""}, "EVE-021": {"n": "Copa do Mundo e Olimpíadas no País", "y": 2014, "k": "eve", "cl": "CULTURA E ESPORTE", "tg": "MISTO", "ls": "Copa do Mundo de 2014 e Olimpíadas do Rio em 2016.", "tx": "Cada jogador ganha 1 Apoio por carta CULTURA E ESPORTE em campo (máx. 3). Quem tiver carta ECONOMIA em campo perde 1 Apoio: as obras atrasaram.", "fl": ""}, "EVE-027": {"n": "Aumento Repentino dos Juros", "y": 2022, "k": "eve", "cl": "ECONOMIA", "tg": "CRISE", "ls": "A taxa Selic saiu de 2% (2021) para 13,75% (2022).", "tx": "Neste ano, toda Corrupção custa +2 Energia. Cada jogador com carta ECONOMIA em campo perde 1 Apoio.", "fl": ""}, "EVE-029": {"n": "Boicote a Marcas e Empresas", "y": 2020, "k": "eve", "cl": "COMUNICAÇÃO", "tg": "CRISE", "ls": "Campanhas de boicote organizadas nas redes sociais contra marcas, 2020–2023.", "tx": "Neste ano, no início do seu turno, cada jogador com 2 ou mais cartas ECONOMIA em campo perde 1 Apoio.", "fl": ""}, "EVE-030": {"n": "Boicote Internacional", "y": 2019, "k": "eve", "cl": "ECONOMIA", "tg": "MISTO", "ls": "Ameaças de boicote europeu a produtos brasileiros após as queimadas na Amazônia, 2019.", "tx": "Neste ano, cartas ECONOMIA produzem 1 Apoio a menos. Cada jogador com carta MEIO AMBIENTE em campo ganha 1 Apoio.", "fl": ""}, "EVE-031": {"n": "Bolha das Criptomoedas", "y": 2022, "k": "eve", "cl": "ECONOMIA", "tg": "MISTO", "ls": "Altas e quedas do bitcoin (2017 e 2021) e colapso da corretora FTX (2022).", "tx": "No início do ano, cada jogador pode pagar 2 Energia para ganhar 3 Apoio. No fim do ano, quem apostou rola 2d6: com 2–6, perde 4 Apoio; com 7 ou mais, fica com o ganho.", "fl": ""}, "EVE-034": {"n": "Desabastecimento por Greve de Transportadores", "y": 2021, "k": "eve", "cl": "ECONOMIA", "tg": "CRISE", "ls": "Bloqueios de estradas e falta de combustível e de peças em vários países, 2018–2022.", "tx": "Neste ano, efeitos que geram Energia não funcionam. Cada jogador sem carta COLETIVO em campo perde 1 Apoio.", "fl": ""}, "EVE-035": {"n": "Descoberta de Reservas de Petróleo", "y": 2015, "k": "eve", "cl": "ECONOMIA", "tg": "MISTO", "ls": "Descobertas de petróleo na Guiana (2015) e leilões do pré-sal (2013–2019).", "tx": "Cada jogador procura no seu baralho uma Energia e a coloca em campo, virada. Embaralhe. Quem tiver carta MEIO AMBIENTE em campo perde 1 Apoio.", "fl": ""}, "EVE-036": {"n": "Fuga de Capitais", "y": 2015, "k": "eve", "cl": "ECONOMIA", "tg": "CRISE", "ls": "O Brasil perde o grau de investimento nas agências de risco, 2015.", "tx": "O jogador com mais cartas ECONOMIA em campo perde 3 Apoio (empate: todos os empatados perdem 2).", "fl": ""}, "EVE-037": {"n": "Hiperinflação", "y": 2023, "k": "eve", "cl": "ECONOMIA", "tg": "CRISE", "ls": "Inflação acima de 200% ao ano na Argentina, 2023.", "tx": "Cada jogador perde 1 Apoio para cada 5 de Apoio que tiver (arredonde para baixo).", "fl": ""}, "EVE-042": {"n": "Queda Brusca da Bolsa de Valores", "y": 2020, "k": "eve", "cl": "ECONOMIA", "tg": "CRISE", "ls": "Seis acionamentos do circuit breaker na bolsa brasileira em março de 2020.", "tx": "Cada jogador vira todas as suas cartas ECONOMIA em campo. Elas não desviram na próxima Manutenção.", "fl": ""}, "EVE-045": {"n": "Divulgação de Avaliação Educacional Internacional", "y": 2023, "k": "eve", "cl": "EDUCAÇÃO", "tg": "MISTO", "ls": "Divulgação dos resultados do PISA, feita a cada três anos pela OCDE.", "tx": "O jogador com mais cartas EDUCAÇÃO em campo ganha 2 Apoio; o jogador com menos perde 1. Empate: nada acontece.", "fl": ""}, "EVE-051": {"n": "Vazamentos de Documentos Diplomáticos", "y": 2010, "k": "eve", "cl": "IMPRENSA", "tg": "CRISE", "ls": "WikiLeaks (2010), revelações de espionagem em massa (2013) e Panama Papers (2016).", "tx": "Cada jogador revela 1 carta da mão, à sua escolha. Quem revelar carta POLÍTICO ou MILITAR perde 1 Apoio.", "fl": ""}, "EVE-052": {"n": "Escândalo de Corrupção no Judiciário", "y": 2019, "k": "eve", "cl": "JUDICIÁRIO", "tg": "CRISE", "ls": "Operações contra venda de sentenças em tribunais, 2019–2024.", "tx": "Cada jogador perde 1 Apoio por Personagem JUDICIÁRIO em campo (máx. 2). Neste ano, Personagens JUDICIÁRIO podem ser corrompidos, mesmo com efeitos que os protejam.", "fl": ""}, "EVE-057": {"n": "Desastre Ambiental", "y": 2019, "k": "eve", "cl": "MEIO AMBIENTE", "tg": "MISTO", "ls": "Manchas de óleo no litoral do Nordeste, 2019.", "tx": "Cada jogador com carta ECONOMIA em campo perde 2 Apoio. Cada jogador com carta MEIO AMBIENTE em campo ganha 1 Apoio.", "fl": ""}, "EVE-058": {"n": "Enchente", "y": 2022, "k": "eve", "cl": "CIVIL", "tg": "CRISE", "ls": "Enchentes e deslizamentos em Petrópolis (2022) e São Sebastião (2023).", "tx": "Cada jogador perde 1 Apoio por carta CIVIL em campo (máx. 2). Quem tiver carta SAÚDE ou SEGURANÇA em campo perde 1 a menos.", "fl": ""}, "EVE-063": {"n": "Seca Prolongada", "y": 2023, "k": "eve", "cl": "MEIO AMBIENTE", "tg": "CRISE", "ls": "Seca histórica dos rios da Amazônia, 2023.", "tx": "Neste ano, cartas ECONOMIA e COLETIVO produzem 1 Apoio a menos.", "fl": ""}, "EVE-064": {"n": "Terremoto e Desastre Natural", "y": 2023, "k": "eve", "cl": "SEGURANÇA", "tg": "CRISE", "ls": "Terremoto na Turquia e na Síria, fevereiro de 2023.", "tx": "Cada jogador perde 2 Apoio. Cada jogador com carta SAÚDE ou SEGURANÇA em campo ganha 1 de volta.", "fl": ""}, "EVE-066": {"n": "Onda de Mobilização Popular", "y": 2017, "k": "eve", "cl": "MILITANTE", "tg": "OPORTUNIDADE", "ls": "Marcha das Mulheres (2017) e mobilizações organizadas pelas redes (2011–2019).", "tx": "Neste ano, cada carta MILITANTE virada para produzir Apoio produz +2, mas o dono rola 2d6: com 2–3, perde 1 Apoio em vez de ganhar.", "fl": ""}, "EVE-072": {"n": "Escalada de Conflito no Oriente Médio", "y": 2023, "k": "eve", "cl": "MILITAR", "tg": "CRISE", "ls": "Guerra em Gaza e escalada regional a partir de outubro de 2023.", "tx": "Cada jogador perde 1 Apoio por carta COMUNICAÇÃO ou IMPRENSA em campo (máx. 2), pela polarização das narrativas.", "fl": ""}, "EVE-074": {"n": "Escândalo Político", "y": 2021, "k": "eve", "cl": "IMPRENSA", "tg": "MISTO", "ls": "Revelação do “orçamento secreto” pela imprensa, 2021.", "tx": "Cada jogador com Personagem POLÍTICO corrompido em campo perde 2 Apoio. Cada jogador com carta JUDICIÁRIO ou IMPRENSA em campo ganha 1.", "fl": ""}, "EVE-075": {"n": "Guerra no Exterior", "y": 2022, "k": "eve", "cl": "MILITAR", "tg": "MISTO", "ls": "Conflitos armados no exterior e alta dos combustíveis, 2022–2024.", "tx": "Neste ano, cartas MILITAR produzem +1 Apoio. Cada jogador sem carta MILITAR ou POLÍTICO em campo perde 1 Apoio.", "fl": ""}, "EVE-076": {"n": "Pesquisa Eleitoral Surpreendente", "y": 2022, "k": "eve", "cl": "POLÍTICO", "tg": "MISTO", "ls": "Pesquisas que erraram feio o resultado de eleições, 2016–2022.", "tx": "Cada jogador rola 2d6. Quem tirar o maior resultado ganha 3 Apoio; quem tirar o menor perde 1 (empates valem para todos os empatados).", "fl": ""}, "EVE-078": {"n": "Protestos por Transporte e Serviços Públicos", "y": 2019, "k": "eve", "cl": "COLETIVO", "tg": "MISTO", "ls": "Protestos no Chile contra o aumento da passagem: “não são 30 pesos, são 30 anos”, 2019.", "tx": "Neste ano, cartas ECONOMIA custam +1 Energia e cartas COLETIVO produzem +1 Apoio.", "fl": ""}, "EVE-079": {"n": "Referendo de Saída de um Bloco", "y": 2016, "k": "eve", "cl": "POLÍTICO", "tg": "MISTO", "ls": "Referendo do Brexit no Reino Unido, junho de 2016.", "tx": "Cada jogador escolhe em segredo FICAR ou SAIR, e todos revelam juntos. Quem estiver no lado com mais votos ganha 1 Apoio; o outro lado perde 1. Empate: nada acontece.", "fl": ""}, "EVE-082": {"n": "Colapso no Sistema de Saúde", "y": 2021, "k": "eve", "cl": "SAÚDE", "tg": "CRISE", "ls": "Falta de oxigênio nos hospitais de Manaus, janeiro de 2021.", "tx": "Cada jogador perde 2 Apoio; quem tiver carta SAÚDE em campo perde só 1. Cada Instituição SAÚDE na Praça perde 1 nível de reforço.", "fl": ""}, "EVE-083": {"n": "Epidemia de Dengue com Recorde de Casos", "y": 2024, "k": "eve", "cl": "SAÚDE", "tg": "CRISE", "ls": "Recorde de casos de dengue no Brasil e em outros países em 2024.", "tx": "Cada jogador perde 1 Apoio; quem não tem carta SAÚDE em campo perde 2.", "fl": ""}, "EVE-084": {"n": "Epidemia de Zika e Microcefalia", "y": 2016, "k": "eve", "cl": "SAÚDE", "tg": "CRISE", "ls": "Epidemia de zika nas Américas; a OMS declarou emergência internacional em fevereiro de 2016.", "tx": "Neste ano, no início do seu turno, cada jogador sem carta SAÚDE em campo perde 1 Apoio.", "fl": ""}, "EVE-085": {"n": "Esgotamento Profissional em Massa", "y": 2019, "k": "eve", "cl": "SAÚDE", "tg": "CRISE", "ls": "A OMS reconheceu o burnout como fenômeno ocupacional (2019); afastamentos por saúde mental cresceram após a pandemia.", "tx": "Neste ano, quem virar 3 ou mais cartas no mesmo turno perde 1 Apoio ao fim desse turno.", "fl": ""}, "EVE-086": {"n": "Fim da Emergência Sanitária", "y": 2023, "k": "eve", "cl": "SAÚDE", "tg": "OPORTUNIDADE", "ls": "A OMS encerrou a emergência global da Covid-19 em maio de 2023.", "tx": "Na próxima Manutenção, cada jogador desvira todas as suas cartas, inclusive as empenhadas em reforço e as suspeitas.", "fl": ""}, "EVE-088": {"n": "Surto de Ebola e Fechamento de Fronteiras", "y": 2014, "k": "eve", "cl": "SAÚDE", "tg": "CRISE", "ls": "Epidemia de ebola na África Ocidental, 2014–2016.", "tx": "Neste ano, Ações e habilidades que escolhem outro jogador como alvo custam +1 Energia.", "fl": ""}, "EVE-089": {"n": "Ataque Cibernético", "y": 2021, "k": "eve", "cl": "SEGURANÇA", "tg": "CRISE", "ls": "Ataques hackers a sistemas do governo brasileiro, como o ConecteSUS, 2021.", "tx": "Neste ano, ninguém pode olhar o próximo Evento nem a mão de outro jogador. Cada jogador com carta COMUNICAÇÃO em campo perde 1 Apoio.", "fl": ""}, "EVE-091": {"n": "Crise Migratória na Fronteira", "y": 2018, "k": "eve", "cl": "SEGURANÇA", "tg": "CRISE", "ls": "Chegada de venezuelanos em Roraima e Operação Acolhida, 2018.", "tx": "Cada jogador sem carta SEGURANÇA ou SAÚDE em campo perde 2 Apoio.", "fl": ""}, "EVE-093": {"n": "Sequestro de Dados em Hospitais e Prefeituras", "y": 2017, "k": "eve", "cl": "SEGURANÇA", "tg": "CRISE", "ls": "Ataque de ransomware WannaCry (2017), que atingiu hospitais britânicos, e ataque ao oleoduto Colonial Pipeline, EUA (2021).", "tx": "Cada jogador mostra 2 cartas da sua mão ao jogador à sua esquerda e perde 1 Apoio.", "fl": ""}, "EVE-094": {"n": "Surto de Violência Urbana", "y": 2017, "k": "eve", "cl": "SEGURANÇA", "tg": "MISTO", "ls": "Greve da Polícia Militar e onda de crimes no Espírito Santo, 2017.", "tx": "Neste ano, cartas SEGURANÇA produzem +1 Apoio e cartas CIVIL produzem 1 a menos.", "fl": ""}, "EVE-095": {"n": "Avanço da IA", "y": 2024, "k": "eve", "cl": "CIVIL", "tg": "MISTO", "ls": "Automação com IA e cortes em empregos de escritório, 2023–2025.", "tx": "Cada jogador perde 1 Apoio por carta CIVIL ou EDUCAÇÃO em campo (máx. 2). Cada jogador com carta CIÊNCIA E TECNOLOGIA em campo compra 1 carta.", "fl": ""}, "EVE-096": {"n": "Encontro Bilateral de Potências", "y": 2023, "k": "eve", "cl": "POLÍTICO", "tg": "MISTO", "ls": "Encontro entre os presidentes dos EUA e da China na Califórnia, novembro de 2023.", "tx": "Cada jogador com carta POLÍTICO em campo ganha 1 Apoio. Neste ano, cartas MILITAR produzem 1 Apoio a menos.", "fl": ""}, "INS-001": {"n": "Cultura e Patrimônio Histórico", "k": "ins", "cl": "CULTURA E ESPORTE", "c": 5, "tx": "∞ No início de cada ano, cada jogador com carta CULTURA E ESPORTE em campo ganha 1 Apoio.", "lv": ["Empenhe 2 Personagens CULTURA E ESPORTE (ou 3 quaisquer): Personagens CULTURA E ESPORTE produzem +1 Apoio.", "Empenhe ⚡3: Quem jogar um Personagem CULTURA E ESPORTE compra 1 carta (uma vez por turno).", "Empenhe ⚡4: Eventos CULTURA E ESPORTE não causam efeitos negativos."], "fl": "", "gm": "+1 Socialista +1 Personalista −1 Militar"}, "INS-004": {"n": "Bancos Públicos e de Desenvolvimento (BNDES)", "k": "ins", "cl": "ECONOMIA", "c": 6, "tx": "∞ Instituições custam 1 Energia a menos para entrar em campo (mínimo 4).", "lv": ["Empenhe 2 Personagens ECONOMIA (ou 3 quaisquer): Personagens ECONOMIA produzem +1 Apoio.", "Empenhe ⚡3: Personagens CIÊNCIA E TECNOLOGIA produzem +1 Apoio.", "Empenhe ⚡4: Eventos ECONOMIA não causam efeitos negativos."], "fl": "", "gm": "+1 Militar +1 Partido Único −1 Personalista"}, "INS-007": {"n": "Conselho Nacional de Justiça (CNJ)", "k": "ins", "cl": "JUDICIÁRIO", "c": 5, "tx": "∞ Quando um Personagem JUDICIÁRIO é corrompido, quem o toma perde 2 Apoio.", "lv": ["Empenhe 2 Personagens JUDICIÁRIO (ou 3 quaisquer): Personagens JUDICIÁRIO produzem +1 Apoio.", "Empenhe ⚡3: Personagens JUDICIÁRIO têm +1 de Desaprovação.", "Empenhe ⚡4: Eventos JUDICIÁRIO não causam efeitos negativos."], "fl": "", "gm": "+1 Partido Único −1 Socialista −1 Monarquia"}, "INS-012": {"n": "Defensoria Pública", "k": "ins", "cl": "CIVIL", "c": 5, "tx": "∞ O jogador com menos Apoio não pode ser alvo de Desaprovação de mais de um jogador por turno.", "lv": ["Empenhe 2 Personagens CIVIL (ou 3 quaisquer): Personagens CIVIL produzem +1 Apoio.", "Empenhe ⚡3: Quando um Personagem CIVIL ou COLETIVO sai do jogo, o dono ganha 1 Apoio.", "Empenhe ⚡4: Eventos CIVIL não causam efeitos negativos."], "fl": "", "gm": "+1 Socialista +1 Personalista −1 Militar −1 Fascista"}, "INS-017": {"n": "Ordem dos Advogados (OAB)", "k": "ins", "cl": "JUDICIÁRIO", "c": 5, "tx": "∞ Pedido de Vista e Veto Presidencial custam 1 Energia a menos (mínimo 1).", "lv": ["Empenhe 2 Personagens JUDICIÁRIO (ou 3 quaisquer): Personagens JUDICIÁRIO produzem +1 Apoio.", "Empenhe ⚡3: Personagens JUDICIÁRIO e CIVIL não podem ser tirados do jogo por Ações de custo 2 ou menos.", "Empenhe ⚡4: Eventos JUDICIÁRIO não causam efeitos negativos."], "fl": "", "gm": "+1 Personalista +1 Monarquia −1 Partido Único"}, "INS-021": {"n": "Previdência Social (INSS)", "k": "ins", "cl": "SAÚDE", "c": 6, "tx": "∞ No início de cada ano, cada jogador com carta CIVIL em campo ganha 1 Apoio (o Aposentado Indignado agradece).", "lv": ["Empenhe 2 Personagens SAÚDE (ou 3 quaisquer): Personagens SAÚDE produzem +1 Apoio.", "Empenhe ⚡3: Personagens SAÚDE e CIVIL de custo 2 ou menos produzem +1 Apoio.", "Empenhe ⚡4: Eventos SAÚDE não causam efeitos negativos."], "fl": "", "gm": "+1 Socialista +1 Personalista −1 Fascista"}, "INS-022": {"n": "Receita Federal", "k": "ins", "cl": "ECONOMIA", "c": 6, "tx": "∞ Quem tiver mais Apoio no início do ano paga 1 Apoio de imposto (empate: ninguém paga).", "lv": ["Empenhe 2 Personagens ECONOMIA (ou 3 quaisquer): Personagens ECONOMIA produzem +1 Apoio.", "Empenhe ⚡3: Toda Corrupção custa +1 Energia.", "Empenhe ⚡4: Eventos ECONOMIA não causam efeitos negativos."], "fl": "", "gm": "+1 Partido Único +1 Fascista −1 Socialista −1 Personalista"}, "INS-024": {"n": "Segurança Pública", "k": "ins", "cl": "SEGURANÇA", "c": 6, "tx": "∞ Eventos SEGURANÇA tiram 1 Apoio a menos de cada jogador.", "lv": ["Empenhe 2 Personagens SEGURANÇA (ou 3 quaisquer): Personagens SEGURANÇA produzem +1 Apoio.", "Empenhe ⚡3: Personagens SEGURANÇA têm +1 de Desaprovação.", "Empenhe ⚡4: Eventos SEGURANÇA não causam efeitos negativos."], "fl": "", "gm": "+1 Militar +1 Fascista −1 Socialista −1 Monarquia"}, "INS-028": {"n": "Sistema Prisional", "k": "ins", "cl": "SEGURANÇA", "c": 5, "tx": "∞ Personagem que sai do jogo por efeito de carta SEGURANÇA não pode voltar ao campo neste ano.", "lv": ["Empenhe 2 Personagens SEGURANÇA (ou 3 quaisquer): Personagens SEGURANÇA produzem +1 Apoio.", "Empenhe ⚡3: Uma vez por ano, cada jogador pode tirar do jogo um Personagem corrompido pagando 3 Energia.", "Empenhe ⚡4: Eventos SEGURANÇA não causam efeitos negativos."], "fl": "", "gm": "+1 Militar +1 Fascista −1 Personalista −1 Monarquia"}, "INS-029": {"n": "Transporte Público e Infraestrutura", "k": "ins", "cl": "COLETIVO", "c": 6, "tx": "∞ Personagens COLETIVO e CIVIL custam 1 Energia a menos para todos (mínimo 1).", "lv": ["Empenhe 2 Personagens COLETIVO (ou 3 quaisquer): Personagens COLETIVO produzem +1 Apoio.", "Empenhe ⚡3: Eventos que viram ou congelam Energia tiram 1 Energia a menos de cada jogador.", "Empenhe ⚡4: Eventos COLETIVO não causam efeitos negativos."], "fl": "", "gm": "+1 Militar +1 Socialista −1 Personalista"}, "INS-030": {"n": "Tribunal de Contas (TCU)", "k": "ins", "cl": "POLÍTICO", "c": 6, "tx": "∞ Quem tiver 3 ou mais cartas corrompidas em campo não pode ajudar a pagar reforços.", "lv": ["Empenhe 2 Personagens POLÍTICO (ou 3 quaisquer): Personagens POLÍTICO produzem +1 Apoio.", "Empenhe ⚡3: No início do ano, cada jogador com carta corrompida em campo perde 1 Apoio.", "Empenhe ⚡4: Eventos POLÍTICO não causam efeitos negativos."], "fl": "", "gm": "+1 Fascista −1 Socialista −1 Partido Único"}});
+D.P64.tx='∞ Enquanto esta carta estiver desvirada, corromper seus outros Personagens custa +2.';
+D.P66.tx='∞ Corromper seus outros Personagens JUDICIÁRIO custa +2. ↻ Habilidade: o Personagem alvo fica suspeito: não desvira na próxima Manutenção do dono.';
+D.I05.tx='∞ Corromper Personagens JUDICIÁRIO custa +2.';
+const COPIES={"P01": 1, "P02": 1, "P03": 1, "P04": 1, "P05": 1, "P06": 1, "P07": 1, "P08": 1, "P09": 1, "P11": 2, "P12": 1, "P13": 1, "P15": 1, "P16": 4, "P17": 2, "P18": 2, "P19": 1, "P21": 1, "P22": 1, "P23": 1, "P24": 1, "P25": 1, "P27": 1, "P28": 1, "P29": 1, "P30": 1, "P31": 1, "P34": 1, "P36": 1, "P37": 1, "P38": 1, "P39": 1, "P40": 1, "P41": 1, "P43": 2, "P44": 1, "P45": 1, "P46": 1, "P48": 1, "P49": 1, "P50": 1, "P51": 1, "P53": 1, "P54": 1, "P60": 1, "P63": 1, "P64": 1, "P65": 1, "P66": 1, "P67": 2, "P68": 1, "P69": 1, "P70": 1, "P71": 1, "P72": 1, "P73": 1, "P74": 1, "P76": 1, "A01": 1, "A02": 1, "A03": 1, "A04": 1, "A05": 1, "A06": 1, "A07": 1, "A09": 1, "A11": 1, "A45": 1, "A43": 1, "A14": 1, "A15": 1, "A16": 1, "A49": 1, "A19": 1, "A46": 1, "A22": 1, "A23": 1, "A53": 1, "A26": 1, "A27": 1, "A28": 1, "A29": 1, "A30": 1, "A31": 1, "A32": 1, "A33": 1, "A34": 1, "A35": 1, "A36": 1, "A37": 1, "A38": 1, "A39": 1, "A40": 1, "A41": 1, "A42": 1, "A44": 1, "A47": 1, "A48": 1, "A50": 1, "A51": 1, "A52": 1, "A55": 1, "E03": 1, "E04": 1, "E07": 1, "E09": 1, "E11": 1, "E13": 1, "E14": 1, "E15": 1, "E20": 1, "E25": 1, "E26": 1, "E27": 1, "E31": 1, "E33": 1, "E36": 1, "E38": 1, "E40": 1, "E44": 1, "E48": 1, "E50": 1, "E51": 1, "E52": 1, "E53": 1, "E54": 1, "E56": 1, "E57": 1, "E59": 1, "E60": 1, "I01": 1, "I02": 1, "I03": 1, "I04": 1, "I05": 1, "I06": 1, "I07": 1, "I08": 1, "I09": 1, "I10": 1, "I11": 1, "I12": 1, "I13": 1, "I14": 1, "I15": 1, "I16": 1, "I17": 1, "I18": 1, "I19": 1, "I20": 1, "P10": 1, "P14": 2, "P20": 1, "P26": 1, "P32": 1, "P33": 2, "P35": 2, "P42": 2, "P47": 1, "P52": 1, "P55": 2, "P56": 1, "P57": 1, "P58": 2, "P59": 2, "P61": 1, "P62": 3, "P75": 2, "A08": 2, "A10": 2, "A17": 1, "A21": 1, "A25": 2, "E01": 1, "E02": 1, "E05": 1, "E06": 1, "E08": 1, "E10": 1, "E12": 1, "E16": 1, "E17": 1, "E18": 1, "E19": 1, "E21": 1, "E22": 1, "E23": 1, "E24": 1, "E28": 1, "E29": 1, "E30": 1, "E32": 1, "E34": 1, "E35": 1, "E37": 1, "E39": 1, "E41": 1, "E42": 1, "E43": 1, "E45": 1, "E46": 1, "E47": 1, "E49": 1, "E55": 1, "E58": 1, "PER-002": 1, "PER-003": 2, "PER-008": 1, "PER-015": 1, "PER-017": 2, "PER-018": 1, "PER-020": 2, "PER-022": 2, "PER-023": 1, "PER-032": 2, "PER-034": 1, "PER-038": 1, "PER-040": 2, "PER-041": 1, "PER-048": 2, "PER-049": 2, "PER-054": 1, "PER-055": 1, "PER-057": 1, "PER-058": 1, "PER-059": 2, "PER-060": 1, "PER-061": 2, "PER-062": 1, "PER-064": 1, "PER-065": 1, "PER-066": 1, "PER-068": 1, "PER-070": 2, "PER-074": 2, "PER-078": 1, "PER-081": 1, "PER-083": 2, "PER-085": 1, "PER-088": 1, "PER-091": 1, "PER-093": 1, "PER-094": 1, "PER-101": 1, "PER-103": 2, "PER-104": 1, "PER-108": 2, "PER-110": 2, "PER-114": 2, "ACA-001": 2, "ACA-003": 1, "ACA-009": 1, "ACA-017": 1, "ACA-021": 1, "ACA-022": 1, "ACA-023": 1, "ACA-027": 1, "ACA-030": 1, "ACA-033": 1, "ACA-034": 2, "ACA-038": 2, "ACA-039": 1, "ACA-040": 2, "ACA-041": 1, "ACA-043": 1, "ACA-054": 2, "ACA-061": 2, "ACA-062": 1, "ACA-063": 1, "ACA-064": 1, "ACA-065": 2, "ACA-067": 1, "ACA-068": 2, "ACA-069": 1, "ACA-070": 1, "ACA-071": 1, "ACA-072": 2, "EVE-001": 1, "EVE-004": 1, "EVE-008": 1, "EVE-009": 1, "EVE-013": 1, "EVE-018": 1, "EVE-021": 1, "EVE-027": 1, "EVE-029": 1, "EVE-030": 1, "EVE-031": 1, "EVE-034": 1, "EVE-035": 1, "EVE-036": 1, "EVE-037": 1, "EVE-042": 1, "EVE-045": 1, "EVE-051": 1, "EVE-052": 1, "EVE-057": 1, "EVE-058": 1, "EVE-063": 1, "EVE-064": 1, "EVE-066": 1, "EVE-072": 1, "EVE-074": 1, "EVE-075": 1, "EVE-076": 1, "EVE-078": 1, "EVE-079": 1, "EVE-082": 1, "EVE-083": 1, "EVE-084": 1, "EVE-085": 1, "EVE-086": 1, "EVE-088": 1, "EVE-089": 1, "EVE-091": 1, "EVE-093": 1, "EVE-094": 1, "EVE-095": 1, "EVE-096": 1, "INS-001": 1, "INS-004": 1, "INS-007": 1, "INS-012": 1, "INS-017": 1, "INS-021": 1, "INS-022": 1, "INS-024": 1, "INS-028": 1, "INS-029": 1, "INS-030": 1};
+const POOL_P=[],POOL_A=[];for(const id in COPIES){const k=D[id]&&D[id].k;for(let n=0;n<COPIES[id];n++){if(k==='per')POOL_P.push(id);else if(k==='aca')POOL_A.push(id)}}
+const POOL_I=Object.keys(D).filter(id=>D[id].k==='ins');
+const EVENTS=Object.keys(D).filter(id=>D[id].k==='eve');
 const MON_START=10,GOLPE_COST=20;
 let G;
 let CFG={seats:['human','bot']};
@@ -1017,10 +1021,10 @@ const instRaw=reg=>G.inst.filter(i=>(i.lv||0)>=3).reduce((a,i)=>a+gmOf(i.id,reg)
 const instMod=reg=>Math.max(-3,Math.min(3,instRaw(reg)));
 const objN=p=>p.field.filter(x=>isPer(x)&&REGS[p.reg].includes(D[x.id].cl)).length;
 const objBonus=p=>{const n=objN(p);return n>=5?2:n>=3?1:0};
-const golpeMod=p=>instMod(p.reg)+objBonus(p);
+const golpeMod=p=>instModP(p)+objBonus(p);
 const sg=n=>n>0?'+'+n:n<0?'−'+(-n):'0';
 const TEST_NEED=()=>[0,0,13,19,25,31,37][G.p.length]||13;
-const newMods=()=>({prod:{},noTapAp:[],noHab:[],cost:0,extraDraw:0});
+const newMods=()=>({prod:{},noTapAp:[],noHab:[],cost:0,extraDraw:0,noTap:[],costCl:{},corr:0,noGen:false,noPeek:false,enLess:0,hooks:[],enter:0,burn:false,mil2:false,ebola:false,judFree:false});
 function newGame(){
   U=0;
   const N=CFG.seats.length,ins=shuffle([...POOL_I]),base=[...POOL_P,...POOL_A];
@@ -1057,8 +1061,8 @@ const has=(p,cls)=>cnt(p,cls)>0;
 const inP=id=>G.inst.find(i=>i.id===id);
 const L=id=>{const i=inP(id);return i?(i.lv||0):-1};
 const corrCnt=p=>p.field.filter(x=>x.corr).length;
-const maxEn=()=>inP('I18')?2:1;
-function deVal(x){const d=D[x.id];let v=d.de||0;if(d.cl==='MILITAR'&&L('I04')>=2)v++;if(d.cl==='MILITANTE'&&L('I15')>=2)v++;return v}
+const maxEn=p=>(inP('I18')?2:1)+(p&&p.field?p.field.filter(y=>y.id==='P32').length:0);
+function deVal(x){const d=D[x.id];let v=d.de||0;if(d.cl==='MILITAR'&&L('I04')>=2)v++;if(d.cl==='MILITANTE'&&L('I15')>=2)v++;v+=deExtra(x,d);return v}
 const RULE_RN=4,TRIBUTO=2;
 const rulerP=()=>G&&G.ruler?G.p[G.ruler.i]:null;
 const isRuler=p=>!!(G&&G.ruler&&p&&G.ruler.i===p.i);
@@ -1079,17 +1083,19 @@ function prodAp(x,p){
   if(L('I19')>=2&&['CIVIL','SAÚDE'].includes(d.cl))v++;
   if(inP('I15')&&d.cl==='COLETIVO'&&cnt(p,['COLETIVO'])>=2)v++;
   if(x.corr){v-=others(p).reduce((a,q)=>a+q.field.filter(y=>y.id==='P63').length,0);if(L('I07')>=2)v--}
+  v+=prodExtra(x,p,d,o);
   return Math.max(0,v);
 }
 function cost(d,p){
   if(d.k==='ene')return 0;
   let c=d.c;
   if(d.k==='per'){
-    const red=[['I02',['POLÍTICO']],['I04',['MILITAR']],['I08',['SEGURANÇA']],['I10',['EDUCAÇÃO','CIÊNCIA E TECNOLOGIA']],['I17',['ECONOMIA']],['I12',['SAÚDE','JUDICIÁRIO']]];
+    const red=[['I02',['POLÍTICO']],['I04',['MILITAR']],['I08',['SEGURANÇA']],['I10',['EDUCAÇÃO','CIÊNCIA E TECNOLOGIA']],['I17',['ECONOMIA']],['I12',['SAÚDE','JUDICIÁRIO']],['INS-029',['COLETIVO','CIVIL']]];
     if(red.some(([i,cls])=>inP(i)&&cls.includes(d.cl)))c=Math.max(1,c-1);
   }
   if(L('I06')>=2&&/Fake News|Vazamento/i.test(d.n))c+=2;
-  return c+G.mods.cost;
+  c+=G.mods.cost;
+  return costExtra(d,p,c);
 }
 /* compra de Energia com chance crescente: 20%, 20%, 30% e, na quarta compra seguida sem Energia, 100% */
 const ECH=[.2,.2,.3,1];
@@ -1103,17 +1109,18 @@ function pickDraw(p){
   return x;
 }
 const avail=p=>p.energy.filter(e=>!e.t).length+p.temp;
-const canTapAp=x=>!G.mods.noTapAp.includes(D[x.id].cl);
-const canHab=x=>!!(EF[x.id]&&EF[x.id].hab)&&!G.mods.noHab.includes(D[x.id].cl);
+const canTapAp=x=>!G.mods.noTapAp.includes(D[x.id].cl)&&!(G.mods.noTap||[]).includes(D[x.id].cl)&&x.df!==G.year;
+const canHab=x=>!!(EF[x.id]&&EF[x.id].hab)&&!G.mods.noHab.includes(D[x.id].cl)&&!(G.mods.noTap||[]).includes(D[x.id].cl)&&x.df!==G.year&&!(G.tnh&&G.tnh.tn===G.tn&&G.tnh.cl===D[x.id].cl);
 function canPlay(x,p){
   const d=D[x.id];
   if(G.over)return{ok:false,why:'A partida acabou.'};
   if(G.cur!==p.i||G.phase!=='acao')return{ok:false,why:'Espere a sua vez, na fase de Ação.'};
-  if(d.k==='ene')return p.pe>=maxEn()?{ok:false,why:maxEn()>1?'Você já baixou 2 Energias neste turno (as Estatais deixam 2).':'Você já baixou 1 Energia neste turno. Só 1 por turno.'}:{ok:true};
+  if(d.k==='ene')return p.pe>=maxEn(p)?{ok:false,why:maxEn(p)>1?`Você já baixou ${maxEn(p)} Energias neste turno.`:'Você já baixou 1 Energia neste turno. Só 1 por turno.'}:{ok:true};
+  if(x.id==='A25')return{ok:false,why:'O Acordo de Paz só vale quando abre um Evento MILITAR, POLÍTICO ou SEGURANÇA: o jogo pergunta na hora.'};
   if(RESP_ONLY.includes(x.id))return{ok:false,why:'Esta Ação só vale em resposta: use quando alguém lançar uma Ação ou tentar corromper, e a carta estiver na pilha.'};
   if(d.k==='ins')return x.propT===G.tn?{ok:false,why:'Você já propôs esta Instituição neste turno. Ela pode ser proposta de novo no próximo turno.'}:{ok:true};
   if(x.id==='A01'&&!p.field.some(isPer))return{ok:false,why:'Você não tem Personagem em campo para fugir.'};
-  const c=cost(d,p),a=avail(p);
+  let c=cost(d,p);const a=availFor(p,d);if(x.id==='P26'&&p.field.some(y=>isPer(y)&&D[y.id].cl==='POLÍTICO'))c=Math.max(1,c-2);
   if(c>a)return{ok:false,why:`Falta Energia: esta carta custa ${c} e você tem ${a} disponível.`};
   return{ok:true};
 }
@@ -1148,10 +1155,11 @@ function fitFields(){
 /* ===== fim de turno automático ===== */
 function anyMove(p){
   if(p.hand.some(x=>canPlay(x,p).ok))return true;
-  if(p.field.some(x=>isPer(x)&&!x.t&&((prodAp(x,p)>0&&canTapAp(x))||deVal(x)>0||canHab(x))))return true;
+  if(p.field.some(x=>isPer(x)&&!x.t&&((prodAp(x,p)>0&&canTapAp(x))||(deVal(x)>0&&canTapDe(x))||canHab(x))))return true;
   if(others(p).some(q=>q.field.some(x=>isPer(x)&&D[x.id].co!=null&&canCorrupt(x,p).ok)))return true;
   if(G.fell&&!G.ruler&&p.ap>=GOLPE_COST&&!(inP('I06')&&p.actGain===G.tn))return true;
   if(L('I08')>=2&&p.i08!==G.year&&avail(p)>=4&&others(p).some(q=>q.field.some(x=>x.corr)))return true;
+  if(L('INS-028')>=2&&p.ins028!==G.year&&avail(p)>=3&&others(p).some(q=>q.field.some(x=>x.corr)))return true;
   return false;
 }
 let autoT=0;
@@ -1172,13 +1180,13 @@ function autoEndCheck(){
 function face(id){
   const d=D[id];
   if(id==='MON')return `<div class="card k-mon"><div class="in"><div class="mI">${CROWN}</div><div class="mT">MONARQUIA</div><div class="mX"><b>Fase 1 · Aliança.</b> Todos jogam juntos contra a Coroa. Ela começa com ${MON_START} de Apoio e perde Apoio com a Desaprovação dos Personagens.</div><div class="mX">Quando chegar a 0, a mesa faz o <b>teste coletivo</b>: cada jogador rola 2d6 e a soma precisa dar ${G&&G.p?TEST_NEED():13} ou mais (2 jogadores: 13; 3: 19; 4: 25; 5: 31; 6: 37). Se falhar, ela volta com 5 de Apoio. Na terceira falha, todos perdem.</div></div></div>`;
-  if(id==='DEM')return `<div class="card k-dem"><div class="in"><div class="mI">${URNA}</div><div class="mT">DEMOCRACIA</div><div class="mX"><b>Fase 2 · Cada um por si.</b> Quem tiver ${GOLPE_COST} de Apoio pode dar o golpe no seu turno: gasta ${GOLPE_COST} e rola 2d6. Com 8 ou mais, vence e recupera os ${GOLPE_COST}.</div><div class="mX">Se falhar, recupera 10. Se ninguém der o golpe em 6 anos, a Monarquia volta e todos perdem.</div></div></div>`;
+  if(id==='DEM')return `<div class="card k-dem"><div class="in"><div class="mI">${URNA}</div><div class="mT">DEMOCRACIA</div><div class="mX"><b>Fase 2 · Cada um por si.</b> Quem tiver ${GOLPE_COST} de Apoio pode dar o golpe no seu turno: gasta ${GOLPE_COST} e rola 2d6. Com 8 ou mais, vence e recupera os ${GOLPE_COST}.</div><div class="mX">Se falhar, recupera 10. Se ninguém der o golpe em 8 anos, a Monarquia volta e todos perdem.</div></div></div>`;
   if(d.k==='ene')return `<div class="card k-ene"><div class="in"><div class="eneT">ENERGIA</div><div class="eneI">${ENE[d.e]}</div><div class="eneN">${esc(d.n.toUpperCase())}</div><div class="eneF">“${esc(d.fl)}”</div></div></div>`;
   let body=fmt(d.tx);
   if(d.lv)body+='<div class="lv">'+d.lv.map((l,i)=>{l=l.replace(/^(Nível 1 \+ |Níveis 1 e 2 \+ )/,'');const k=l.indexOf(':');const c=k>0?l.slice(0,k):'',e=k>0?l.slice(k+1):l;return `<div class="lvr"><span class="sh">${i+1}</span><span>${c?`<i>${esc(c[0].toUpperCase()+c.slice(1))}:</i>`:''}${esc(e)}</span></div>`}).join('')+'</div>';
   if(d.k==='eve'&&!/(?:^|\s)12 · /.test(d.tx)){const parts=d.tx.split(/(?<=[.;])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ]|cada|quem)/).filter(Boolean);if(parts.length>1)body='<ul class="bl">'+parts.map(x=>`<li>${esc(x[0].toUpperCase()+x.slice(1)).replace(/;$/,'')}</li>`).join('')+'</ul>'}
   
-  body+=`<p class="fl">“${esc(d.fl)}”</p>`;
+  if(d.fl)body+=`<p class="fl">“${esc(d.fl)}”</p>`;
   const p0=G&&G.p?me():null;
   let cc='';
   if(p0&&d.c!=null){const c=cost(d,p0);cc=c<d.c?' chg':c>d.c?' up':'';var cv=c}
@@ -1198,7 +1206,7 @@ function mini(x,p,cls=''){
   if(d.k==='per'){const a=p?prodAp(x,p):d.ap,dv=deVal(x);ad=`<div class="mad"><span class="${a>d.ap?'up':a<d.ap?'dn':''}">${ICO.flag}${a}</span><span class="${dv>d.de?'up':''}">${ICO.pan}${dv}</span></div><span class="mcl"></span>`}
   if(d.k==='ins'&&x.lv)ad+=`<span class="lvs l${x.lv}" title="Reforço nível ${x.lv}"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1 22 5v8c0 7-4.6 11.6-10 14C6.6 24.6 2 20 2 13V5z"/></svg><b>${x.lv}</b></span>`;
   if(x.corr)ad+=`<span class="corrb" title="corrompida">${ICO.brief}</span>`;
-  return `<div class="mini k-${d.k} ${x.t?'tapped':''} ${d.k==='ins'&&x.lv>=3?'lvmax':''} ${cls}" data-u="${x.u}" style="--cl:${CL[d.cl]||'#b3263a'}"><div class="mi"><img src="${art(x.id)}" alt="" draggable="false"><div class="mn">${esc(d.n)}</div>${x.lock?'<span class="sus lk">empenhada</span>':x.sus?'<span class="sus">suspeito</span>':''}</div>${d.c!=null&&d.k!=='eve'?`<span class="cost mc">${d.c}</span>`:''}${ad}</div>`;
+  return `<div class="mini k-${d.k} ${x.t?'tapped':''} ${d.k==='ins'&&x.lv>=3?'lvmax':''} ${cls}" data-u="${x.u}" style="--cl:${CL[d.cl]||'#b3263a'}"><div class="mi"><img src="${art(x.id)}" alt="" draggable="false"><div class="mn">${esc(d.n)}</div>${x.lock?'<span class="sus lk">empenhada</span>':x.frz?'<span class="sus lk">congelada</span>':x.sus||(G&&x.df===G.year)?'<span class="sus">suspeito</span>':''}</div>${d.c!=null&&d.k!=='eve'?`<span class="cost mc">${d.c}</span>`:''}${ad}</div>`;
 }
 
 /* ===== render ===== */
@@ -1404,8 +1412,9 @@ async function diceSay(html,ms=1700){const res=$('#dres');res.innerHTML=html;res
 const R=(a,b,t,e,f)=>({a,b,t,e,f});
 async function roll(c,table,title){
   const r=await dice(`${Who(c.me)}: ${title||D[c.x.id].n} rola 2d6`,!c.me.human);
-  const row=table.find(t=>r.s>=t.a&&r.s<=t.b);
-  await diceSay(`<b>${r.s}</b> · <b>${esc(row.t)}:</b> ${esc(row.e)}`,c.me.human?1800:1300);
+  const md=rollMod(c.me),s=Math.max(2,Math.min(12,r.s+md));
+  const row=table.find(t=>s>=t.a&&s<=t.b);
+  await diceSay(`<b>${s}</b>${md?` (${r.s} ${sg(md)})`:''} · <b>${esc(row.t)}:</b> ${esc(row.e)}`,c.me.human?1800:1300);
   if(row.f)await row.f(c);
 }
 
@@ -1426,12 +1435,12 @@ async function monLose(n){
   await wait(450);
   if(G.mon<=0&&!G.testing)await collectiveTest();
 }
-async function hurt(t,n){if(t==='mon')return monLose(n);return lose(t,n)}
+async function hurt(t,n){if(t==='mon')return monLose(n);if(!t||!n)return;if(G.peace===G.tn){log(`Acordo de Paz Histórico: ${who(t)} não perde Apoio neste turno.`);return}if(G.shield&&G.shield.includes(t.i)){log(`Nota da Imprensa: ${who(t)} não perde Apoio com esta carta.`);return}return lose(t,n)}
 async function collectiveTest(){
   G.testing=true;
   await headline('A Monarquia está por um fio',`TESTE COLETIVO · ${TEST_NEED()} OU MAIS`);
   let tot=0;
-  for(const p of G.p){const r=await dice(`${Who(p)} rola 2d6 para o teste coletivo`);tot+=r.s;await diceSay(`<b>${r.s}</b> · soma da mesa até agora: <b>${tot}</b>`,1300)}
+  for(const p of G.p){const r=await dice(`${Who(p)} rola 2d6 para o teste coletivo`);tot+=r.s+(p.povo===G.tn?1:0);await diceSay(`<b>${r.s}</b> · soma da mesa até agora: <b>${tot}</b>`,1300)}
   if(tot>=TEST_NEED()){
     G.fell=true;G.fellYear=G.year;G.testing=false;
     const card=$('#monCard');
@@ -1562,6 +1571,7 @@ async function searchField(c,filter,title,{tapped=false}={}){
 }
 async function leave(x,how){
   const f=findU(x.u);if(!f)return;
+  if(how==='out'&&D[x.id].k==='per'&&L('INS-017')>=2&&['JUDICIÁRIO','CIVIL'].includes(D[x.id].cl)&&G.curCard&&D[G.curCard].k==='aca'&&(D[G.curCard].c||0)<=2){log(`OAB: ${D[x.id].n} não pode sair do jogo por Ação de custo 2 ou menos.`);return false}
   const el=elU(x.u);
   if(el&&!reduce){const {x:cx,y:cy}=center(el);burst(cx,cy,'#a9b4c2',14,90);
     await el.animate([{transform:'scale(1)',opacity:1,filter:'blur(0)'},{transform:'scale(.6) translateY(-50px)',opacity:0,filter:'blur(6px)'}],{duration:550,easing:'ease-in'}).finished}
@@ -1571,8 +1581,9 @@ async function leave(x,how){
   else if(how==='top')dp.deck.unshift(x);
   else if(how==='bottom')dp.deck.push(x);
   render();
+  if(how==='out'&&D[x.id].k==='per'&&L('INS-012')>=2&&['CIVIL','COLETIVO'].includes(D[x.id].cl)){log(`Defensoria Pública: ${D[x.id].n} saiu do jogo e ${who(dp)} ganha 1.`);await gain(dp,1)}
 }
-async function genE(p,n){p.temp+=n;renderHud();renderHand();floatTxt($('#en'+p.i)||$('#ap'+p.i),`+${n} ⚡ até o fim do turno`,'#f2c94c');await wait(400)}
+async function genE(p,n){if(G.mods.noGen){log('Neste ano, efeitos que geram Energia não funcionam.');return}p.temp+=n;renderHud();renderHand();floatTxt($('#en'+p.i)||$('#ap'+p.i),`+${n} ⚡ até o fim do turno`,'#f2c94c');await wait(400)}
 
 /* ===== efeitos escritos nas cartas ===== */
 const T=n=>c=>hurtT(c,n),GA=n=>c=>gain(c.me,n),LO=n=>c=>lose(c.me,n),NO=()=>{};
@@ -1592,7 +1603,7 @@ P21:{en:GA(1)},
 P22:{en:GA(1)},
 P27:{hab:c=>genE(c.me,1)},
 P28:{hab:c=>roll(c,[R(2,6,'Pirâmide desabou','você perde 1 Apoio.',LO(1)),R(7,11,'Rendeu','gere 2 Energia até o fim do turno.',c=>genE(c.me,2)),R(12,12,'Bombou','gere 3 Energia e compre 1 carta.',async c=>{await genE(c.me,3);await draw(c.me,1)})])},
-P29:{en:async c=>{const n=G.evDeck[0];if(n){if(c.me.human)await ask('Próximo Evento',[{t:'Entendi',v:1,pri:true}],{card:n,note:'Só você viu esta carta. Ela abre na próxima passagem de ano.'});else log(`${Who(c.me)} olhou o próximo Evento.`)}await draw(c.me,1)}},
+P29:{en:async c=>{const n=G.mods.noPeek?null:G.evDeck[0];if(n){if(c.me.human)await ask('Próximo Evento',[{t:'Entendi',v:1,pri:true}],{card:n,note:'Só você viu esta carta. Ela abre na próxima passagem de ano.'});else log(`${Who(c.me)} olhou o próximo Evento.`)}await draw(c.me,1)}},
 P30:{en:c=>searchField(c,d=>d.k==='ene','Escolha a Energia')},
 P31:{en:c=>draw(c.me,2)},
 P34:{hab:c=>genE(c.me,1)},
@@ -1615,12 +1626,12 @@ P54:{hab:c=>roll(c,[R(2,6,'Falou bobagem ao vivo','você perde 1 Apoio.',LO(1)),
 P65:{hab:async c=>{const t=await pickOppPer(c,()=>true,'Qual Personagem fica suspeito?');if(t){t.sus=true;render();floatTxt(elU(t.u),'suspeito','#ffd34d');log(`${D[t.id].n} ficou suspeito: não desvira na próxima Manutenção.`)}}},
 P68:{en:c=>roll(c,[R(2,6,'Ocorrência sem flagrante','nada acontece.',NO),R(7,11,'Abordagem','o alvo perde 1 Apoio.',T(1)),R(12,12,'Recolhido','um Personagem de custo 2 ou menos volta ao topo do baralho do dono.',async c=>{const t=await pickOppPer(c,d=>d.c<=2,'Qual Personagem volta ao topo do baralho?');if(t){await leave(t,'top');log(`${D[t.id].n} voltou ao topo do baralho do dono.`)}})])},
 P69:{en:async c=>{const t=await pickOppPer(c,d=>d.c<=3,'Qual Personagem (custo 3 ou menos) volta para a mão do dono?');if(t){await leave(t,'hand');log(`${D[t.id].n} voltou para a mão do dono.`)}}},
-P71:{en:async c=>{const t=await pickOppPer(c,d=>d.c<=3,'Qual Personagem (custo 3 ou menos) sai do jogo?');if(t){await leave(t,'out');log(`${D[t.id].n} saiu do jogo.`)}}},
+P71:{en:async c=>{const t=await pickOppPer(c,d=>d.c<=3,'Qual Personagem (custo 3 ou menos) sai do jogo?');if(t){if(await leave(t,'out')!==false)log(`${D[t.id].n} saiu do jogo.`)}}},
 P72:{hab:c=>roll(c,[R(2,6,'Cancelada por usar canudo','você perde 1 Apoio.',LO(1)),R(7,11,'Post engajou','ganhe 2 Apoio.',GA(2)),R(12,12,'Virou referência','ganhe 3 Apoio.',GA(3))])},
 P74:{en:async c=>{if(!G.fell){log('Fase 1: a Monarquia perde 2.');await monLose(2)}else{const o=await pickPlayer(c.me,others(c.me).filter(q=>has(q,['ECONOMIA'])),'Quem perde 2 Apoio?');if(o)await lose(o,2);else log('Nenhum outro jogador tem carta ECONOMIA em campo.')}}},
 P76:{en:GA(2)},
-A02:{ac:async c=>{const t=c.pre!==undefined?c.pre:await pickOppPer(c,d=>d.cl==='POLÍTICO','Qual Personagem POLÍTICO sai do jogo?');if(t&&!owner(t)){log(`${D[t.id].n} já não está em campo: Toc Toc Toc não tem efeito.`);return}if(t){await leave(t,'out');log(`Toc toc toc: ${D[t.id].n} saiu do jogo.`)}},need:os=>os.some(o=>o.field.some(x=>D[x.id].cl==='POLÍTICO'))},
-A03:{ac:async c=>{const t=c.pre!==undefined?c.pre:await pickOppPer(c,()=>true,'Qual Personagem sai do jogo?');if(t&&!owner(t)){log(`${D[t.id].n} já não está em campo: a Ação não tem efeito.`);return}if(t){await leave(t,'out');log(`${D[t.id].n} saiu do jogo.`)}},need:os=>os.some(o=>o.field.some(isPer))},
+A02:{ac:async c=>{const t=c.pre!==undefined?c.pre:await pickOppPer(c,d=>d.cl==='POLÍTICO','Qual Personagem POLÍTICO sai do jogo?');if(t&&!owner(t)){log(`${D[t.id].n} já não está em campo: Toc Toc Toc não tem efeito.`);return}if(t){if(await leave(t,'out')!==false)log(`Toc toc toc: ${D[t.id].n} saiu do jogo.`)}},need:os=>os.some(o=>o.field.some(x=>D[x.id].cl==='POLÍTICO'))},
+A03:{ac:async c=>{const t=c.pre!==undefined?c.pre:await pickOppPer(c,()=>true,'Qual Personagem sai do jogo?');if(t&&!owner(t)){log(`${D[t.id].n} já não está em campo: a Ação não tem efeito.`);return}if(t){if(await leave(t,'out')!==false)log(`${D[t.id].n} saiu do jogo.`)}},need:os=>os.some(o=>o.field.some(isPer))},
 A04:{ac:async c=>{await genE(c.me,3);await lose(c.me,1)}},
 A05:{ac:async c=>{await hurtT(c,2);await roll(c,[R(2,5,'Foi desmentida','você perde 2 Apoio.',LO(2)),R(6,12,'Colou','nada mais acontece.',NO)],'checagem da Fake News')}},
 A06:{ac:c=>roll(c,[R(2,6,'Pouca gente viu','ganhe 1 Apoio.',GA(1)),R(7,11,'Bombou','ganhe 3 Apoio.',GA(3)),R(12,12,'Quebrou a internet','ganhe 5 Apoio.',GA(5))])},
@@ -1668,11 +1679,11 @@ A35:{ac:async c=>{await draw(c.me,1);if(others(c.me).every(q=>q.ap>c.me.ap))awai
 A36:{ac:c=>roll(c,[R(2,6,'Virou contra você','você perde 1 Apoio.',LO(1)),R(7,11,'Pegou','o alvo perde 2 Apoio.',T(2)),R(12,12,'Virou capa de jornal','o alvo perde 3 Apoio e você compra 1 carta.',async c=>{await hurtT(c,3);await draw(c.me,1)})])},
 A37:{ac:c=>gain(c.me,Math.min(3,c.me.field.filter(x=>isPer(x)&&!x.t).length))},
 A38:{ac:async c=>{await gain(c.me,Math.min(3,cnt(c.me,['CULTURA E ESPORTE','EDUCAÇÃO'])));await draw(c.me,1)}},
-A39:{ac:async c=>{const n=G.evDeck[0];if(n){if(c.me.human)await ask('Próximo Evento',[{t:'Entendi',v:1,pri:true}],{card:n,note:'Só você viu esta carta. Ela abre na próxima passagem de ano.'});else log(`${Who(c.me)} olhou o próximo Evento.`)}await gain(c.me,1)}},
+A39:{ac:async c=>{const n=G.mods.noPeek?null:G.evDeck[0];if(n){if(c.me.human)await ask('Próximo Evento',[{t:'Entendi',v:1,pri:true}],{card:n,note:'Só você viu esta carta. Ela abre na próxima passagem de ano.'});else log(`${Who(c.me)} olhou o próximo Evento.`)}await gain(c.me,1)}},
 A40:{ac:async c=>{await genE(c.me,2);const t=c.pre;if(t&&t.id&&owner(t)){await leave(t,'hand');log(`Especulação Imobiliária: ${D[t.id].n} voltou para a mão do dono.`)}}},
 A41:{ac:async c=>{await draw(c.me,2);await genE(c.me,2);await lose(c.me,1)}},
 A42:{ac:async c=>{for(const p of G.p){const n=Math.min(3,cnt(p,['ECONOMIA']));if(n){log(`Falência de Banco: ${who(p)} perde ${n}.`);await lose(p,n)}}await draw(c.me,1)}},
-A43:{ac:async c=>{const t=c.pre;if(!t||!t.id||!owner(t)){log('O alvo já não está em campo.');return}const o=owner(t);if(t.corr){await leave(t,'out');log(`Vazamento de Áudio: ${D[t.id].n} estava corrompido e saiu do jogo.`)}else{log(`Vazamento de Áudio: ${D[t.id].n} não estava corrompido. ${Who(o)} perde 2.`);await lose(o,2)}}},
+A43:{ac:async c=>{const t=c.pre;if(!t||!t.id||!owner(t)){log('O alvo já não está em campo.');return}const o=owner(t);if(t.corr){if(await leave(t,'out')!==false)log(`Vazamento de Áudio: ${D[t.id].n} estava corrompido e saiu do jogo.`)}else{log(`Vazamento de Áudio: ${D[t.id].n} não estava corrompido. ${Who(o)} perde 2.`);await lose(o,2)}}},
 A44:{ac:async c=>{const os=others(c.me).filter(q=>q.hand.some(y=>D[y.id].k!=='ene'));if(!os.length){log('Ninguém tem carta (fora Energia) na mão.');return}
   const o=c.me.human?await pickPlayer(c.me,os,'De quem você olha a mão?'):os.sort((a,b)=>b.hand.length-a.hand.length)[0];
   const h=o.hand.filter(y=>D[y.id].k!=='ene');let x;
@@ -1701,6 +1712,293 @@ Object.assign(TGT,{
   A48:c=>pickOppPer(c,()=>true,'Qual Personagem vai para o exílio?')
 });
 RESP_ONLY.push('A50','A51');
+/* ===== GOLPE_PF2: cartas novas e regras novas ===== */
+const CLS_ALL=Object.keys(CL);
+const othersWith=(p,cls)=>others(p).filter(q=>has(q,cls));
+const minC=(c,n=1)=>Math.max(n,c);
+function rollMod(p){if(!p||!p.field)return 0;let m=0;if(p.field.some(y=>y.id==='P33'))m++;if(p.povo===G.tn)m++;if(p.rm===G.tn)m--;return m}
+async function rollP(p,title){const r=await dice(title,!p.human);const md=rollMod(p),s=r.s+md;await diceSay(`<b>${s}</b>${md?` (${r.s} ${sg(md)})`:''}`,p.human?1300:900);return s}
+function deExtra(x,d){
+  const o=owner(x);if(!o)return 0;let v=0;const ot=o.field.filter(y=>y!==x);
+  if(d.cl==='MILITANTE')v+=ot.filter(y=>y.id==='P14').length;
+  if(['MILITANTE','COLETIVO'].includes(d.cl))v+=ot.filter(y=>y.id==='PER-065').length;
+  if(x.id==='PER-020'&&!has(o,['IMPRENSA']))v++;
+  if(d.cl==='JUDICIÁRIO'&&L('INS-007')>=2)v++;
+  if(d.cl==='SEGURANÇA'&&L('INS-024')>=2)v++;
+  return v;
+}
+function prodExtra(x,p,d,o){
+  let v=0;
+  if(d.cl==='COMUNICAÇÃO')v+=o.filter(y=>y.id==='P57').length;
+  if(d.cl==='CULTURA E ESPORTE')v-=others(p).reduce((a,q)=>a+q.field.filter(y=>y.id==='PER-022').length,0);
+  if(d.cl==='POLÍTICO'&&d.c<=2)v+=o.filter(y=>y.id==='PER-093').length;
+  if(p.jl===G.tn&&x.id!=='PER-062'&&['COLETIVO','MILITANTE'].includes(d.cl))v++;
+  if(p.tt&&p.tt.tn===G.tn&&p.tt.cl===d.cl)v++;
+  if(L('INS-004')>=2&&d.cl==='CIÊNCIA E TECNOLOGIA')v++;
+  if(L('INS-021')>=2&&['SAÚDE','CIVIL'].includes(d.cl)&&d.c<=2)v++;
+  return v;
+}
+let TGTD=null;const tgtD=()=>TGTD||(TGTD=new Set(Object.keys(TGT).map(k=>D[k])));
+function costExtra(d,p,c){
+  const M=G.mods;
+  if(d.k==='per'&&p&&p.field&&['CIVIL','COLETIVO'].includes(d.cl)&&p.field.some(y=>y.id==='ACA-069'))c=minC(c-1);
+  if(d.cl&&M.costCl&&M.costCl[d.cl])c=minC(c+M.costCl[d.cl]);
+  if(M.enter&&(d.k==='per'||d.k==='ins'))c=minC(c-1);
+  if(d.k==='ins'&&inP('INS-004'))c=Math.max(Math.min(4,c),c-1);
+  if(d.k==='aca'&&inP('INS-017')&&(d===D.A22||d===D.A23))c=minC(c-1);
+  if(M.ebola&&d.k==='aca'&&tgtD().has(d))c++;
+  return c;
+}
+function rtOf(p,cl){return (p.rt||[]).filter(r=>r.cls.includes(cl)).reduce((a,r)=>a+r.n,0)}
+const availFor=(p,d)=>avail(p)+(d&&d.k==='per'?rtOf(p,d.cl):0);
+async function genR(p,n,cls){if(G.mods.noGen){log('Neste ano, efeitos que geram Energia não funcionam.');return}(p.rt=p.rt||[]).push({n,cls});renderHud();renderHand();floatTxt($('#en'+p.i)||$('#ap'+p.i),`+${n} ⚡ só para ${cls.join(' ou ')}`,'#f2c94c');log(`${Who(p)} gera ${n} de Energia até o fim do turno, que só paga Personagens ${cls.join(' ou ')}.`);await wait(400)}
+function corrExtra(x,by,c){
+  const d=D[x.id],o=owner(x),jud=d.cl==='JUDICIÁRIO',free=jud&&G.mods.judFree;
+  if(!free){
+    if(jud&&inP('I05'))c+=2;
+    if(jud&&o&&o.field.some(y=>y.id==='P66'&&y!==x))c+=2;
+    if(o&&x.id!=='P64'&&o.field.some(y=>y.id==='P64'&&!y.t))c+=2;
+  }
+  c+=G.mods.corr||0;
+  if(L('INS-022')>=2)c++;
+  if(by&&by.ass===G.tn)c=Math.max(1,c-2);
+  return c;
+}
+function corrBlock(x,o){
+  const d=D[x.id];
+  if(d.cl==='IMPRENSA'&&x.id!=='PER-038'&&o.field.some(y=>y.id==='PER-038'))return 'A Imprensa Livre protege os outros Personagens IMPRENSA deste jogador: eles não podem ser corrompidos.';
+  if(x.id==='PER-057'&&o.energy.length>=6)return 'O Ministro de Minas e Energia não pode ser corrompido enquanto o dono tiver 6 ou mais Energias em campo.';
+  if(x.id==='PER-058'&&G.inst.some(i=>D[i.id].cl==='CULTURA E ESPORTE'&&(i.lv||0)>=1))return 'Há uma Instituição CULTURA E ESPORTE com reforço na Praça: o Atleta Incentivado não pode ser corrompido.';
+  return null;
+}
+function instModP(p){const pres=p.field.some(y=>y.id==='PER-094'&&!y.t)?1:0,tg=p.tg===G.tn?1:0;return Math.max(-3,Math.min(3,instRaw(p.reg)+pres+tg))}
+const canTapDe=x=>!(G.mods.noTap||[]).includes(D[x.id].cl);
+/* Eventos: quem fica de fora e quanto se perde */
+function evImmune(p,d){
+  if(p.field.some(y=>y.id==='P73')&&d.cl==='MEIO AMBIENTE')return 'O Brigadista Voluntário protege contra Eventos MEIO AMBIENTE.';
+  if(p.field.some(y=>y.id==='P20')&&d.cl==='MILITAR')return `O General Estrategista protege ${who(p)} contra Eventos MILITAR.`;
+  if(p.field.some(y=>y.id==='P42')&&d.cl==='SAÚDE')return `O Sanitarista protege ${who(p)} contra Eventos SAÚDE.`;
+  return null;
+}
+const evOK=(p,d)=>!isRuler(p)&&!evImmune(p,d);
+async function evLose(p,loss,d){
+  if(!loss||!evOK(p,d))return;
+  if(d.cl==='MEIO AMBIENTE'&&p.field.some(y=>y.id==='P75')){log(`Liderança Indígena: em vez de perder, ${who(p)} ganha 1 Apoio.`);await gain(p,1);return}
+  loss=await contain(p,null,loss,null);
+  {const rd=evRed(p);if(loss&&rd){loss=Math.max(0,loss-rd);log(`Perde ${rd} a menos com o Evento (proteções em campo).`)}}
+  const red=(n,t)=>{if(loss&&n){loss=Math.max(0,loss-n);log(t)}};
+  if(d.cl==='SAÚDE'&&inP('I12'))red(1,'SUS: perde 1 a menos.');
+  if(d.cl==='MEIO AMBIENTE'&&inP('I13'))red(1,'Ibama: perde 1 a menos.');
+  if(d.cl==='ECONOMIA'&&inP('I01'))red(2,'Banco Central: a perda caiu 2.');
+  if(d.cl==='SEGURANÇA'&&inP('INS-024'))red(1,'Segurança Pública: perde 1 a menos.');
+  if(d.cl==='ECONOMIA')red(p.field.filter(y=>y.id==='PER-034').length,'Economista Heterodoxo: perde 1 a menos.');
+  if(['POLÍTICO','MILITAR'].includes(d.cl))red(p.field.filter(y=>y.id==='PER-055').length,'Embaixador: perde 1 a menos.');
+  if(d.cl==='SAÚDE')red(2*p.field.filter(y=>y.id==='PER-078').length,'Ministra da Saúde: perde 2 a menos.');
+  if(p.mt&&p.mt.year===G.year&&p.mt.cl===d.cl)red(2,'Ministro Técnico: perde 2 a menos.');
+  if(loss)await lose(p,loss);
+}
+const evGain=async(p,n,d)=>{if(n&&evOK(p,d))await gain(p,n)};
+const uniqBy=(f,big)=>{const v=G.p.map(f),t=big?Math.max(...v):Math.min(...v);return v.filter(a=>a===t).length===1?G.p[v.indexOf(t)]:null};
+async function tapAll(p,cls,hold){const xs=p.field.filter(x=>isPer(x)&&cls.includes(D[x.id].cl));xs.forEach(x=>{x.t=true;if(hold)x.sus=true});if(xs.length){render();log(`${Who(p)} vira ${xs.length} carta${xs.length>1?'s':''} ${cls.join(' e ')}${hold?': não desviram na próxima Manutenção':''}.`)}}
+function freezeN(p,n,why){n=Math.max(0,n-(L('INS-029')>=2?1:0));const es=p.energy.filter(e=>!e.frz).sort((a,b)=>(b.t?1:0)-(a.t?1:0)).slice(0,n);es.forEach(e=>{e.t=true;e.frz=true});if(es.length){render();log(`${Who(p)}: ${es.length} Energia${es.length>1?'s ficam viradas':' fica virada'} até o fim do ano (${why}).`)}}
+async function peekEv(c,n,reorder){
+  if(G.mods.noPeek){log('Ataque Cibernético: neste ano, ninguém pode olhar o próximo Evento.');return}
+  const ids=G.evDeck.slice(0,n);if(!ids.length)return;
+  if(!c.me.human){if(reorder&&ids.length>1&&Math.random()<.5){G.evDeck[0]=ids[1];G.evDeck[1]=ids[0]}log(`${Who(c.me)} olhou ${ids.length>1?'os próximos Eventos':'o próximo Evento'}.`);return}
+  if(ids.length===1||!reorder){for(const id of ids)await ask('Próximo Evento',[{t:'Entendi',v:1,pri:true}],{card:id,note:'Só você viu esta carta. Ela abre na próxima passagem de ano.'});return}
+  const f=await choose('Os 2 próximos Eventos: qual abre primeiro?',ids.map(id=>({id})),{cancel:false});
+  if(f&&f.id===ids[1]){G.evDeck[0]=ids[1];G.evDeck[1]=ids[0]}
+  log('Você pôs os 2 próximos Eventos na ordem que quis.');
+}
+async function lookHand(c,o){
+  if(!o)return;if(G.mods.noPeek){log('Ataque Cibernético: neste ano, ninguém pode olhar a mão de outro jogador.');return}
+  if(c.me.human&&o.hand.length)await choose(`Mão ${de(o)} (só para olhar)`,o.hand,{cancel:true,note:'Toque em qualquer carta ou em Não escolher para fechar.'});
+  log(`${Who(c.me)} olhou a mão ${de(o)}.`);
+}
+async function handToBottom(c,o){
+  const h=o.hand.filter(y=>D[y.id].k!=='ene');if(!h.length){log(`${Who(o)} não tem carta (fora Energia) na mão.`);return}
+  if(G.mods.noPeek){log('Ataque Cibernético: neste ano, ninguém pode olhar a mão de outro jogador.');return}
+  let x;if(c.me.human)x=await choose(`Mão ${de(o)}: qual carta vai para o fundo do baralho?`,h,{cancel:false});else x=h.slice().sort((a,b)=>(D[b.id].c||0)-(D[a.id].c||0))[0];
+  o.hand.splice(o.hand.indexOf(x),1);o.deck.push(x);render();log(`${D[x.id].n} foi para o fundo do baralho ${de(o)}.`);
+}
+async function ownToBottom(p,title){
+  const h=p.hand;if(!h.length)return;let x;
+  if(p.human)x=await asSeat(p,()=>choose(title||'Escolha 1 carta da mão para o fundo do baralho',h,{cancel:false}));else x=h.slice().sort((a,b)=>(D[a.id].c||0)-(D[b.id].c||0))[0];
+  h.splice(h.indexOf(x),1);p.deck.push(x);render();log(you(p)?`${D[x.id].n} foi para o fundo do seu baralho.`:`${Who(p)} pôs 1 carta no fundo do baralho.`);
+}
+async function chooseClass(p,title,pref){
+  if(!p.human)return pref||CLS_ALL[0];
+  const v=await ask(title,CLS_ALL.map((k,i)=>({t:k,v:k,pri:k===pref})));
+  return v||pref||CLS_ALL[0];
+}
+const bestOwnCl=p=>{const m={};p.field.filter(x=>isPer(x)&&!x.t).forEach(x=>m[D[x.id].cl]=(m[D[x.id].cl]||0)+1);return Object.keys(m).sort((a,b)=>m[b]-m[a])[0]||'CIVIL'};
+async function take(from,to,n){const b=from.ap;await hurt(from,n);const got=b-from.ap;if(got>0)await gain(to,got)}
+async function pickPlWith(c,cls,title){const os=othersWith(c.me,cls);if(!os.length){log(`Nenhum outro jogador tem carta ${cls.join(' ou ')} em campo.`);return null}return pickPlayer(c.me,os,title)}
+function corrInOthers(p){return others(p).flatMap(q=>q.field).filter(x=>x.corr&&isPer(x))}
+async function pickCorr(c,title){const cs=G.p.flatMap(q=>q.field).filter(x=>x.corr&&isPer(x)&&x.own!=null&&G.p[x.own]&&!G.p[x.own].field.includes(x));if(!cs.length){log('Não há Personagem corrompido em campo.');return null}
+  if(!c.me.human)return cs.find(x=>x.own===c.me.i)||cs.sort((a,b)=>D[b.id].c-D[a.id].c)[0];return choose(title,cs)}
+async function backToOwnerField(x){const f=findU(x.u);if(!f||!f.p)return false;const o=G.p[x.own];f.p.field.splice(f.p.field.indexOf(x),1);x.corr=false;x.t=true;x.sus=false;o.field.push(x);render();log(`${D[x.id].n} voltou para o campo ${de(o)}, virado.`);return true}
+async function govSub(p,c0){
+  const pol=p.field.filter(y=>isPer(y)&&D[y.id].cl==='POLÍTICO');if(!pol.length)return c0;
+  const must=c0>availFor(p,D.P26);let y=null;
+  if(p.human){const v=must?'yes':await ask('Governador: quer pôr um Personagem POLÍTICO seu no fundo do baralho para pagar 2 a menos?',[{t:'Sim, substituir',v:'yes',pri:true},{t:'Não',v:'no'}],{card:'P26'});
+    if(v==='yes')y=pol.length===1?pol[0]:await choose('Qual Personagem POLÍTICO vai para o fundo do baralho?',pol,{cancel:false})}
+  else if(must)y=pol.slice().sort((a,b)=>prodAp(a,p)-prodAp(b,p))[0];
+  if(!y)return c0;
+  await leave(y,'bottom');log(`Substituição: ${D[y.id].n} foi para o fundo do baralho e o Governador custa 2 a menos.`);
+  return Math.max(1,c0-2);
+}
+async function defTarget(p,t){
+  if(!t||t==='mon'||!inP('INS-012'))return t;
+  const low=uniqBy(q=>q.ap,false);
+  if(t!==low)return t;
+  G.defY=G.defY&&G.defY.y===G.year?G.defY:{y:G.year,by:[]};
+  if(G.defY.by.some(i=>i!==p.i)){
+    const alt=others(p).filter(q=>q!==t);log(`Defensoria Pública: ${who(t)} tem menos Apoio e já recebeu Desaprovação de outro jogador nesta rodada.`);
+    if(!alt.length)return null;return pickPlayer(p,alt,'A Defensoria protege quem tem menos Apoio: quem perde o Apoio?');
+  }
+  if(!G.defY.by.includes(p.i))G.defY.by.push(p.i);return t;
+}
+async function insRemove(p,x){p.ins028=G.year;await payCost(p,3);log(`Sistema Prisional: ${D[x.id].n}, carta corrompida, saiu do jogo.`);await leave(x,'out')}
+async function yearStartPF2(uniq){
+  if(inP('INS-001'))for(const p of G.p)if(has(p,['CULTURA E ESPORTE'])){log(`Cultura e Patrimônio: ${who(p)} ganha 1.`);await gain(p,1)}
+  if(inP('INS-021'))for(const p of G.p)if(has(p,['CIVIL'])){log(`Previdência Social: ${who(p)} ganha 1.`);await gain(p,1)}
+  if(inP('INS-022')){const w=uniq(q=>q.ap,true);if(w){log(`Receita Federal: ${who(w)} tem mais Apoio e paga 1 de imposto.`);await lose(w,1)}}
+  if(L('INS-030')>=2)for(const p of G.p)if(corrCnt(p)){log(`Tribunal de Contas no nível 2: ${who(p)} tem carta corrompida e perde 1.`);await lose(p,1)}
+}
+async function turnHooks(p){
+  const M=G.mods;
+  const nl=Math.max(0,(M.enLess||0)-(L('INS-029')>=2?1:0));
+  if(nl){const es=p.energy.filter(e=>!e.t).slice(0,nl);es.forEach(e=>e.t=true);if(es.length){render();log(`${Who(p)} vira ${es.length} Energia sem usar (Evento do ano).`)}}
+  if(!isRuler(p)){
+    if((M.hooks||[]).includes('EVE-029')&&cnt(p,['ECONOMIA'])>=2){log(`Boicote a Marcas: ${who(p)} tem 2 ou mais cartas ECONOMIA e perde 1.`);await evLose(p,1,D['EVE-029'])}
+    if((M.hooks||[]).includes('EVE-084')&&!has(p,['SAÚDE'])){log(`Epidemia de Zika: ${who(p)} não tem carta SAÚDE e perde 1.`);await evLose(p,1,D['EVE-084'])}
+  }
+  if((M.hooks||[]).includes('EVE-013')&&p.human&&!M.noPeek&&G.evDeck[0])await ask('Próximo Evento (James Webb)',[{t:'Entendi',v:1,pri:true}],{card:G.evDeck[0],note:'Neste ano, no início do seu turno, você pode olhar o próximo Evento.'});
+}
+async function cryptoEnd(){
+  const ls=G.crypto||[];G.crypto=[];
+  for(const i of ls){const p=G.p[i];if(!p)continue;const r=await dice(`${Who(p)}: Bolha das Criptomoedas`,!p.human);
+    if(r.s<=6){await diceSay(`<b>${r.s}</b> · a bolha estourou: perde 4 Apoio.`,1400);await lose(p,4)}else await diceSay(`<b>${r.s}</b> · fica com o ganho.`,1200)}
+}
+async function peaceAccord(x){
+  const d=D[x.id];if(!['MILITAR','POLÍTICO','SEGURANÇA'].includes(d.cl))return false;
+  for(const q of G.p){const a=q.hand.find(y=>y.id==='A25');if(!a||cost(D.A25,q)>avail(q))continue;
+    let v;if(q.human)v=await asSeat(q,()=>ask(`${cap(q.nm)}: quer anular este Evento com o Acordo de Paz (⚡${cost(D.A25,q)})?`,[{t:'Anular o Evento',v:'yes',pri:true},{t:'Não',v:'no'}],{card:x.id}));
+    else v=d.tg==='CRISE'?'yes':'no';
+    if(v!=='yes')continue;
+    q.hand.splice(q.hand.indexOf(a),1);await payCost(q,cost(D.A25,q));q.acts++;q.deck.push(a);render();
+    log(`${Who(q)} lançou o Acordo de Paz: ${d.n} foi anulado e não faz efeito.`);await headline('Acordo de Paz',`${d.n.toUpperCase()} FOI ANULADO`,1600);return true}
+  return false;
+}
+const TR=n=>c=>hurtT(c,n);
+Object.assign(EF,{
+P10:{en:async c=>{if(!G.fell){log('Fase 1: a Monarquia perde 2.');await monLose(2);return}const os=othersWith(c.me,['ECONOMIA']);if(!os.length){log('Nenhum outro jogador tem carta ECONOMIA em campo.');return}for(const q of os){log(`Entregadores em Greve: ${who(q)} perde 1.`);await hurt(q,1)}}},
+P20:{en:c=>searchField(c,d=>d.k==='per'&&d.cl==='MILITAR'&&d.c<=3,'Escolha o Personagem MILITAR')},
+P26:{en:GA(1)},
+P32:{en:c=>searchHand(c,d=>d.n==='Trabalhador Motivado','Escolha o Trabalhador Motivado')},
+P35:{en:async c=>{const os=others(c.me).filter(q=>q.hand.some(y=>D[y.id].k!=='ene'));if(!os.length){log('Ninguém tem carta (fora Energia) na mão.');return}const o=c.me.human?await pickPlayer(c.me,os,'De quem você olha a mão?'):os.sort((a,b)=>b.hand.length-a.hand.length)[0];await handToBottom(c,o)}},
+P42:{en:c=>draw(c.me,1)},
+P47:{en:async c=>{const seen=[];for(let k=0;k<2;k++){const n=c.me.deck.filter(x=>D[x.id].k==='per'&&D[x.id].c===1&&!seen.includes(D[x.id].n)).length;if(!n)break;await searchHand(c,(d,x)=>d.k==='per'&&d.c===1&&!seen.includes(d.n),`Escolha um Personagem de custo 1 (${k+1} de 2)`);const last=c.me.hand[c.me.hand.length-1];if(last)seen.push(D[last.id].n)}}},
+P52:{en:async c=>{await gain(c.me,2);for(const q of others(c.me))await gain(q,1)}},
+P55:{en:async c=>{await peekEv(c,2,true);await draw(c.me,1)}},
+P56:{hab:c=>genR(c.me,2,['POLÍTICO','COMUNICAÇÃO'])},
+P57:{en:c=>draw(c.me,1)},
+P58:{en:async c=>{const os=others(c.me).filter(q=>q.hand.length);if(os.length){const o=await pickPlayer(c.me,os,'De quem você olha a mão?');await lookHand(c,o)}await draw(c.me,1)}},
+P61:{en:c=>roll(c,[R(2,6,'Errou o nome do ministro','você perde 1 Apoio.',LO(1)),R(7,11,'Notícia forte','o alvo perde 2 Apoio.',TR(2)),R(12,12,'Editorial histórico','o alvo perde 3 Apoio e você ganha 1.',async c=>{await hurtT(c,3);await gain(c.me,1)})])},
+P62:{en:async c=>{if(G.inst.some(i=>D[i.id].cl==='JUDICIÁRIO'))await draw(c.me,1);else log('Não há Instituição JUDICIÁRIO na Praça: não compra.')}},
+'PER-002':{hab:c=>roll(c,[R(2,6,'Difamação','o alvo perde 2 Apoio.',TR(2)),R(7,11,'Novela das nove','ganhe 2 Apoio.',GA(2)),R(12,12,'Plantão urgente','ganhe 2 Apoio e olhe o próximo Evento.',async c=>{await gain(c.me,2);await peekEv(c,1,false)})])},
+'PER-003':{en:async c=>{if(!G.fell){log('A Monarquia ainda está de pé: perde 1.');await monLose(1)}else await gain(c.me,1)}},
+'PER-008':{en:async c=>{await draw(c.me,2);await ownToBottom(c.me)}},
+'PER-015':{hab:c=>roll(c,[R(2,6,'Juventude empolgada','é bonito, mas nada acontece.',NO),R(7,11,'Ocupação','gere 2 Energia que só paga cartas EDUCAÇÃO ou COLETIVO.',c=>genR(c.me,2,['EDUCAÇÃO','COLETIVO'])),R(12,12,'Greve estudantil','gere 4 Energia que só paga cartas EDUCAÇÃO ou COLETIVO.',c=>genR(c.me,4,['EDUCAÇÃO','COLETIVO']))])},
+'PER-017':{en:async c=>{c.me.povo=G.tn;log(`Povo: até o fim do turno, as rolagens ${de(c.me)} têm +1 (vale para o teste coletivo, não para o golpe).`)}},
+'PER-018':{hab:c=>roll(c,[R(2,6,'Colou a mão num quadro famoso','você perde 1 Apoio.',LO(1)),R(7,11,'Protesto certeiro','um jogador com carta ECONOMIA perde 2 Apoio.',async c=>{const o=await pickPlWith(c,['ECONOMIA'],'Quem perde 2 Apoio?');if(o)await hurt(o,2)}),R(12,12,'Bloqueio geral','cada jogador com carta ECONOMIA perde 1 Apoio.',async c=>{for(const q of G.p)if(has(q,['ECONOMIA']))await(q===c.me?lose(q,1):hurt(q,1))})])},
+'PER-023':{en:async c=>{const os=others(c.me);const o=c.me.human?await pickPlayer(c.me,os,'Quem perde Apoio pelas cartas COLETIVO?'):os.sort((a,b)=>cnt(b,['COLETIVO'])-cnt(a,['COLETIVO']))[0];if(!o)return;const n=Math.min(2,cnt(o,['COLETIVO']));if(n){log(`Economista Ortodoxo: ${who(o)} perde ${n}.`);await hurt(o,n)}else log(`${Who(o)} não tem carta COLETIVO em campo.`)}},
+'PER-032':{en:c=>roll(c,[R(2,6,'Previsão furada','você perde 1 Apoio.',LO(1)),R(7,11,'Acertou por acaso','compre 1 carta.',c=>draw(c.me,1)),R(12,12,'Previu a crise','olhe os 2 próximos Eventos e compre 2 cartas.',async c=>{await peekEv(c,2,false);await draw(c.me,2)})])},
+'PER-034':{en:async c=>{if(has(c.me,['COLETIVO']))await gain(c.me,2);else log('Sem carta COLETIVO em campo: não ganha Apoio.')}},
+'PER-040':{en:async c=>{const os=others(c.me);const o=c.me.human?await pickPlayer(c.me,os,'Quem perde Apoio pelas cartas corrompidas?'):os.sort((a,b)=>corrCnt(b)-corrCnt(a))[0];if(!o)return;const n=Math.min(2,corrCnt(o));if(n){log(`Delator Premiado: ${who(o)} perde ${n}.`);await hurt(o,n)}else log(`${Who(o)} não tem carta corrompida em campo.`)}},
+'PER-041':{en:async c=>{const t=await pickCorr(c,'Qual Personagem corrompido volta para a mão de quem o perdeu?');if(t){await leave(t,'hand');log(`${D[t.id].n} voltou para a mão ${de(G.p[t.own])}.`)}}},
+'PER-048':{en:async c=>{if(has(c.me,['IMPRENSA']))await draw(c.me,1);else log('Sem carta IMPRENSA em campo: não compra.')}},
+'PER-049':{hab:async c=>{c.me.ass=G.tn;log(`${Who(c.me)}: neste turno, a próxima Corrupção custa 2 a menos.`);render()}},
+'PER-054':{en:async c=>{const os=others(c.me);if(os.length>=2){let a,b;
+  if(c.me.human){a=await pickPlayer(c.me,os,'Escolha o primeiro jogador');b=await pickPlayer(c.me,os.filter(q=>q!==a),'Escolha o segundo jogador')}else{const s=os.slice().sort((x,y)=>y.ap-x.ap);a=s[0];b=s[1]}
+  const ra=await rollP(a,`${Who(a)} rola 2d6 (Diplomata)`),rb=await rollP(b,`${Who(b)} rola 2d6 (Diplomata)`);
+  if(ra===rb)log(`Diplomata: ${ra} a ${rb}, empate. Ninguém ganha nem perde.`);else{const w=ra>rb?a:b,l=ra>rb?b:a;log(`Diplomata: ${who(w)} ganha 2 e ${who(l)} perde 2.`);await gain(w,2);await hurt(l,2)}}
+  else log('São precisos dois outros jogadores para a disputa.');await gain(c.me,1)}},
+'PER-057':{en:c=>searchField(c,d=>d.k==='ene','Escolha a Energia')},
+'PER-058':{en:GA(1)},
+'PER-059':{en:c=>genE(c.me,1)},
+'PER-060':{en:c=>roll(c,[R(2,6,'Processado','você perde 2 Apoio.',LO(2)),R(7,11,'Repercutiu','o alvo perde 2 Apoio.',TR(2)),R(12,12,'Viralizou','cada outro jogador perde 1 Apoio.',async c=>{if(!G.fell)await monLose(1);for(const q of others(c.me))await hurt(q,1)})])},
+'PER-061':{hab:async c=>{if(G.mods.noPeek){log('Ataque Cibernético: neste ano, ninguém pode olhar o próximo Evento.');return}const id=G.evDeck[0];if(!id){log('Não há mais Eventos no monte.');return}const cr=D[id].tg==='CRISE';let v='no';
+  if(c.me.human)v=await ask('Próximo Evento',cr?[{t:'Pôr embaixo do monte',v:'yes',pri:true},{t:'Deixar onde está',v:'no'}]:[{t:'Entendi',v:'no',pri:true}],{card:id,note:cr?'É um Evento de Crise: você pode pô-lo embaixo do monte de Eventos.':'Não é um Evento de Crise: ele fica onde está.'});else v=cr?'yes':'no';
+  if(v==='yes'&&cr){G.evDeck.push(G.evDeck.shift());log(`${Who(c.me)} pôs um Evento de Crise embaixo do monte.`)}else if(!c.me.human)log(`${Who(c.me)} olhou o próximo Evento.`)}},
+'PER-062':{hab:async c=>{c.me.jl=G.tn;log('Transmissão ao vivo: neste turno, seus outros Personagens COLETIVO e MILITANTE produzem +1 Apoio.');render()}},
+'PER-064':{en:async c=>{const n=Math.min(2,G.inst.filter(i=>D[i.id].cl==='JUDICIÁRIO').length);if(n)await draw(c.me,n);else log('Não há Instituição JUDICIÁRIO na Praça: não compra.')}},
+'PER-066':{en:c=>searchHand(c,d=>d.k==='per'&&d.cl==='COLETIVO'&&d.c<=2,'Escolha o Personagem COLETIVO')},
+'PER-068':{hab:async c=>{const x=await drawOne(c.me);if(!x)return;const d=D[x.id];if(d.k!=='per'||d.cl!=='POLÍTICO')return;const cc=Math.max(0,cost(d,c.me)-1);if(cc>availFor(c.me,d)){log(`${d.n} é POLÍTICO, mas falta Energia para jogar agora.`);return}
+  let v;if(c.me.human)v=await ask(`Você comprou ${d.n}. Quer jogar agora por ⚡${cc}?`,[{t:`Jogar agora (⚡${cc})`,v:'yes',pri:true},{t:'Guardar na mão',v:'no'}],{card:x.id});else v='yes';
+  if(v==='yes'){c.me.temp+=1;await play(c.me,x)}}},
+'PER-074':{hab:async c=>{const o=await pickPlWith(c,['CIVIL'],'Quem paga a taxa de proteção?');if(!o)return;const cv=o.field.filter(x=>isPer(x)&&!x.t&&D[x.id].cl==='CIVIL');let v;
+  if(o.human)v=await asSeat(o,()=>ask(`Miliciano ${de(c.me)}: ${cap(o.nm)}, o que você escolhe?`,[{t:'Dar 1 Apoio',v:'ap',pri:true},{t:'Virar 1 carta CIVIL',v:'tap',dis:!cv.length}],{card:c.x.id}));else v=cv.length?'tap':'ap';
+  if(v==='tap'&&cv.length){const t=o.human&&cv.length>1?await asSeat(o,()=>choose('Qual carta CIVIL você vira?',cv,{cancel:false})):cv.sort((a,b)=>prodAp(a,o)-prodAp(b,o))[0];(t||cv[0]).t=true;render();log(`${Who(o)} virou ${D[(t||cv[0]).id].n}.`)}
+  else{log(`${Who(o)} paga 1 Apoio de taxa de proteção.`);await take(o,c.me,1)}}},
+'PER-081':{en:async c=>{const cl=await chooseClass(c.me,'Ministro Técnico: escolha uma classe de Evento',c.me.human?null:['ECONOMIA','SAÚDE','SEGURANÇA','MEIO AMBIENTE'][Math.floor(Math.random()*4)]);c.me.mt={cl,year:G.year};log(`Ministro Técnico: neste ano, Eventos ${cl} tiram 2 a menos ${de(c.me)}.`)}},
+'PER-083':{hab:c=>gain(c.me,Math.min(2,cnt(c.me,['COLETIVO'])))},
+'PER-085':{en:async c=>{let n=0;for(const q of others(c.me)){if(n>=3)break;if(has(q,['CIVIL'])&&q.ap>0){log(`Dízimo: ${who(q)} dá 1 Apoio.`);const b=c.me.ap;await take(q,c.me,1);if(c.me.ap>b)n++}}if(!n)log('Ninguém com carta CIVIL pagou o dízimo.')}},
+'PER-088':{hab:async c=>{const os=others(c.me);const o=c.me.human?await pickPlayer(c.me,os,'Quem é o convidado do episódio?'):os.slice().sort((a,b)=>a.ap-b.ap)[0];if(o)await gain(o,1);await gain(c.me,1);await draw(c.me,1)}},
+'PER-091':{en:async c=>{for(const q of G.p)if(q.field.some(x=>x.corr&&D[x.id].cl==='POLÍTICO')){log(`Político Ficha-Limpa: ${who(q)} tem POLÍTICO corrompido e perde 1.`);await(q===c.me?lose(q,1):hurt(q,1))}}},
+'PER-101':{en:async c=>{if(!G.fell){log('Fase 1: a Monarquia perde 2.');await monLose(2);return}const o=await pickPlWith(c,['MEIO AMBIENTE'],'Quem perde 2 Apoio?');if(o)await hurt(o,2)}},
+'PER-104':{en:async c=>{const t=await pickOppPer(c,d=>d.c<=2,'Qual Personagem (custo 2 ou menos) sai do jogo?');if(t&&await leave(t,'out')!==false)log(`${D[t.id].n} saiu do jogo.`)}},
+'PER-110':{en:async c=>{const os=othersWith(c.me,['SEGURANÇA']);if(!os.length){log('Ninguém mais tem carta SEGURANÇA: ganha 1 Apoio.');await gain(c.me,1);return}const o=await pickPlayer(c.me,os,'Quem perde 1 Apoio?');if(o)await hurt(o,1)}},
+'PER-114':{en:async c=>{const mn=Math.min(...G.p.map(q=>q.ap));for(const q of G.p.filter(q=>q.ap===mn)){log(`Voluntário Anônimo: ${who(q)} tem menos Apoio e ganha 1.`);await gain(q,1)}}},
+/* Ações */
+A08:{ac:async c=>{for(const q of others(c.me))await tapAll(q,['ECONOMIA'],false);await hurtT(c,2)}},
+A10:{ac:async c=>{const cl=await chooseClass(c.me,'Trending Topics: qual classe produz +1 neste turno?',bestOwnCl(c.me));c.me.tt={cl,tn:G.tn};log(`Trending Topics: neste turno, as cartas ${cl} ${de(c.me)} produzem +1 Apoio.`);render()}},
+A17:{ac:c=>searchField(c,d=>d.k==='per'&&d.cl==='JUDICIÁRIO','Escolha o Personagem JUDICIÁRIO',{tapped:true}),need:(os,p)=>p.deck.some(x=>D[x.id].k==='per'&&D[x.id].cl==='JUDICIÁRIO')},
+A21:{ac:async c=>{c.me.tg=G.tn;log(`Tentativa de Golpe: se ${who(c.me)} der o golpe neste turno, a rolagem tem +1 (o total das Instituições e bônus continua limitado a +3).`)}},
+A25:{ac:async()=>log('O Acordo de Paz só vale quando um Evento MILITAR, POLÍTICO ou SEGURANÇA é aberto.')},
+'PER-070':{ac:async c=>{const t=c.pre;if(!t||!t.id||!owner(t)){log('O alvo já não está em campo.');return}t.sus=true;render();floatTxt(elU(t.u),'suspeito','#ffd34d');log(`Matéria Falsa: ${D[t.id].n} ficou suspeito e não desvira na próxima Manutenção.`)},need:os=>os.some(o=>o.field.some(isPer))},
+'ACA-001':{ac:async c=>{const ts=c.me.field.filter(x=>isPer(x)&&x.t&&!x.lock&&D[x.id].cl==='CIVIL');if(!ts.length){log('Nenhum Personagem CIVIL seu está virado.');return}const t=c.me.human&&ts.length>1?await choose('Qual Personagem CIVIL desvira?',ts,{cancel:false}):ts[0];(t||ts[0]).t=false;render();floatTxt(elU((t||ts[0]).u),'desvirou','#6fe0a2')},need:(os,p)=>p.field.some(x=>isPer(x)&&x.t&&!x.lock&&D[x.id].cl==='CIVIL')},
+'ACA-003':{ac:async c=>{let yes=0;for(const q of G.p){let v;if(q===c.me)v='yes';else if(q.human)v=await asSeat(q,()=>ask(`Referendo Popular ${de(c.me)}: qual é o seu voto?`,[{t:'Polegar para cima',v:'yes',pri:true},{t:'Polegar para baixo',v:'no'}],{card:c.x.id}));else v=leader(G.p)===c.me&&G.fell?'no':Math.random()<.7?'yes':'no';if(v==='yes')yes++;log(`${Who(q)} votou ${v==='yes'?'sim':'não'}.`)}
+  if(yes*2>G.p.length){log(`Referendo aprovado (${yes} de ${G.p.length}).`);for(const q of G.p)await gain(q,q===c.me?3:1)}else{log(`Referendo rejeitado (${yes} de ${G.p.length}).`);await lose(c.me,1)}}},
+'ACA-009':{ac:async c=>{const t=await tgtOf(c);if(t==='mon'){await monLose(3);return}const n=Math.max(1,Math.min(3,cnt(c.me,['COLETIVO','MILITANTE'])));await hurt(t,n)}},
+'ACA-017':{ac:async c=>{await gain(c.me,2);if(has(c.me,['CULTURA E ESPORTE']))await peekEv(c,1,false)}},
+'ACA-021':{ac:async c=>{const os=others(c.me);const o=c.me.human?await pickPlayer(c.me,os,'Quem também compra 1 carta?'):os.slice().sort((a,b)=>a.ap-b.ap)[0];await draw(c.me,1);if(o)await draw(o,1);await gain(c.me,Math.min(2,cnt(c.me,['ECONOMIA'])))}},
+'ACA-022':{ac:async c=>{const cl=await chooseClass(c.me,'Agências Reguladoras: qual classe fica sem Habilidade neste turno?','COMUNICAÇÃO');G.tnh={cl,tn:G.tn};log(`Agências Reguladoras: até o fim do turno, Personagens ${cl} não usam Habilidade.`);render()}},
+'ACA-023':{ac:async c=>{const o=c.pre&&c.pre.nm?c.pre:null;if(!o){log('Embargo: não houve alvo.');return}const es=o.energy.slice().sort((a,b)=>(a.t?1:0)-(b.t?1:0)).slice(0,2);es.forEach(e=>{e.t=true;e.sus=true});render();log(`Embargo Econômico: ${es.length} Energia${es.length===1?'':'s'} ${de(o)} vira${es.length===1?'':'m'} e não desvira${es.length===1?'':'m'} na próxima Manutenção.`)},need:os=>os.some(o=>o.energy.length)},
+'ACA-027':{ac:async c=>{const t=c.pre;if(t&&t.id&&owner(t)){await leave(t,'bottom');log(`Gentrificação: ${D[t.id].n} foi para o fundo do baralho do dono.`)}else log('O alvo já não está em campo.')},need:os=>os.some(o=>has(o,['CIVIL']))},
+'ACA-030':{ac:async c=>{G.mods.enter=1;log('Reforma Tributária: neste ano, entrar em campo e reforçar Instituições custa 1 Energia a menos.');await draw(c.me,1);render()}},
+'ACA-033':{ac:async c=>{const t=c.pre;if(!t||!t.id||!owner(t)||!t.corr){log('O alvo já não está corrompido em campo.');return}await backToOwnerField(t)},need:(os,p)=>corrInOthers(p).some(x=>x.own===p.i)},
+'ACA-034':{ac:async c=>{const t=c.tgItem;if(!t||t.cancel){log('Nota da Imprensa: não havia o que responder.');return}(t.shield=t.shield||[]).push(c.me.i);log(`Nota da Imprensa: ${who(c.me)} não perde Apoio com ${itemTxt(t)}.`)}},
+'ACA-038':{ac:async c=>{await lose(c.me,1);const t=await tgtOf(c);await hurt(t,3)}},
+'ACA-039':{ac:async c=>{const is=G.inst.filter(i=>(i.lv||0)>0);if(!is.length){log('Nenhuma Instituição tem reforço.');}else{const i=c.me.human?await choose('Qual Instituição perde 1 nível de reforço?',is,{cancel:false}):is.sort((a,b)=>(G.fell?gmOf(a.id,c.me.reg)-gmOf(b.id,c.me.reg):0)||(b.lv-a.lv))[0];i.lv=Math.max(0,(i.lv||0)-1);render();log(`Ocupação de Prédios Públicos: ${D[i.id].n} caiu para o nível ${i.lv}.`)}if(has(c.me,['MILITANTE']))await gain(c.me,1)},need:()=>G.inst.some(i=>(i.lv||0)>0)},
+'ACA-040':{ac:async c=>{await hurtT(c,1);if(has(c.me,['MILITANTE']))await draw(c.me,1)}},
+'ACA-041':{ac:async c=>{G.peace=G.tn;log('Acordo de Paz Histórico: até o fim do turno, nenhum jogador pode fazer outro jogador perder Apoio.');await draw(c.me,1)}},
+'ACA-043':{ac:async c=>{const is=G.inst.filter(i=>['POLÍTICO','JUDICIÁRIO'].includes(D[i.id].cl)&&(i.lv||0)<3);if(!is.length){log('Não há Instituição POLÍTICO ou JUDICIÁRIO que possa subir.');return}const i=c.me.human&&is.length>1?await choose('Qual Instituição ganha 1 nível de reforço?',is,{cancel:false}):is.sort((a,b)=>(G.fell?gmOf(b.id,c.me.reg)-gmOf(a.id,c.me.reg):0)||((b.lv||0)-(a.lv||0)))[0];i.lv=(i.lv||0)+1;render();log(`Aprovação de Lei: ${D[i.id].n} subiu para o nível ${i.lv}, sem custo.`);if(i.lv===3)await lvMaxAnim(i)},need:()=>G.inst.some(i=>['POLÍTICO','JUDICIÁRIO'].includes(D[i.id].cl)&&(i.lv||0)<3)},
+'ACA-054':{ac:async c=>{const ps=c.me.field.filter(x=>isPer(x)&&D[x.id].cl==='POLÍTICO');if(!ps.length){log('Você não tem Personagem POLÍTICO em campo.');return}const t=c.me.human&&ps.length>1?await choose('Qual Personagem POLÍTICO renuncia?',ps,{cancel:false}):ps.sort((a,b)=>D[b.id].c-D[a.id].c)[0];const n=Math.min(4,D[(t||ps[0]).id].c);await leave(t||ps[0],'bottom');log(`Renúncia: ${D[(t||ps[0]).id].n} foi para o fundo do baralho.`);await gain(c.me,n)},need:(os,p)=>p.field.some(x=>isPer(x)&&D[x.id].cl==='POLÍTICO'&&D[x.id].c>=3)},
+'ACA-061':{ac:c=>gain(c.me,Math.min(3,cnt(c.me,['COMUNICAÇÃO']))),need:(os,p)=>has(p,['COMUNICAÇÃO'])},
+'ACA-062':{ac:async c=>{for(const q of G.p){const g=(has(q,['MEIO AMBIENTE'])?1:0)+(q===c.me?2:0);if(g)await gain(q,g)}for(const q of G.p)if(cnt(q,['ECONOMIA'])>=2)await(q===c.me?lose(q,1):hurt(q,1))}},
+'ACA-063':{ac:async c=>{const os=others(c.me);const o=os.slice().sort((a,b)=>a.ap-b.ap)[0];if(!o)return;const a=await rollP(c.me,`${Who(c.me)} rola 2d6 (Países Emergentes)`),b=await rollP(o,`${Who(o)} rola 2d6 (Países Emergentes)`);const g=a+b>=14?3:1;log(`Encontro de Países Emergentes: somaram ${a+b}. ${who(c.me)} e ${who(o)} ganham ${g}.`);await gain(c.me,g);await gain(o,g)}},
+'ACA-064':{ac:c=>roll(c,[R(2,5,'Saiu enfraquecido da reunião','você perde 2 Apoio.',LO(2)),R(6,11,'Acordo de benefício mútuo','ganhe 2 Apoio.',GA(2)),R(12,12,'Sucesso estrondoso','todos ganham 2 Apoio e você compra 1 carta.',async c=>{for(const q of G.p)await gain(q,2);await draw(c.me,1)})])},
+'ACA-065':{ac:async c=>{const o=c.pre&&c.pre.nm?c.pre:null;if(!o){log('Fofoca de Presidente: não houve alvo.');return}const n=Math.min(2,o.field.filter(x=>isPer(x)&&!x.t&&D[x.id].cl==='POLÍTICO').length);if(n){log(`Fofoca de Presidente: ${who(o)} perde ${n}.`);await hurt(o,n)}else log(`${Who(o)} não tem POLÍTICO desvirado em campo.`)},need:os=>os.some(o=>o.field.some(x=>isPer(x)&&!x.t&&D[x.id].cl==='POLÍTICO'))},
+'ACA-067':{ac:async c=>{await gain(c.me,cnt(c.me,['COMUNICAÇÃO'])>=2?3:1);const os=others(c.me);const o=c.me.human?await pickPlayer(c.me,os,'Quem participa da live e ganha 1 Apoio?'):os.slice().sort((a,b)=>a.ap-b.ap)[0];if(o)await gain(o,1)}},
+'ACA-068':{ac:c=>peekEv(c,2,true)},
+'ACA-070':{ac:async c=>{for(const q of G.p){if(q===c.me){await draw(q,2);continue}if(has(q,['ECONOMIA','POLÍTICO']))await draw(q,1)}}},
+'ACA-071':{ac:async c=>{const os=others(c.me);const o=leader(os);await gain(c.me,2);if(o)await gain(o,2);for(const q of os)if(q!==o)await hurt(q,1)}},
+'ACA-072':{ac:c=>gain(c.me,others(c.me).some(q=>q.acts>0)?2:1)}
+});
+EF.P56.need=null;
+Object.assign(TGT,{
+  A08:c=>pickTarget(c.me),'ACA-009':c=>pickTarget(c.me),'ACA-038':c=>pickTarget(c.me),'ACA-040':c=>pickTarget(c.me),
+  'PER-070':c=>pickOppPer(c,()=>true,'Qual Personagem fica suspeito?'),
+  'ACA-027':c=>pickOppPer(c,d=>d.cl==='CIVIL','Qual Personagem CIVIL vai para o fundo do baralho?'),
+  'ACA-033':c=>pickCorr(c,'Qual Personagem corrompido volta para quem o perdeu?'),
+  'ACA-023':c=>pickPlayer(c.me,others(c.me).filter(q=>q.energy.length).length?others(c.me).filter(q=>q.energy.length):others(c.me),'Quem sofre o Embargo?'),
+  'ACA-065':c=>{const os=others(c.me);return c.me.human?pickPlayer(c.me,os,'Quem é o alvo da fofoca?'):os.slice().sort((a,b)=>b.field.filter(x=>isPer(x)&&!x.t&&D[x.id].cl==='POLÍTICO').length-a.field.filter(x=>isPer(x)&&!x.t&&D[x.id].cl==='POLÍTICO').length)[0]}
+});
+RESP_ONLY.push('A25','ACA-034');
+const botHabPF2=(x,p)=>['PER-002','PER-015','PER-061','PER-062','PER-088'].includes(x.id)||(x.id==='PER-018'&&others(p).some(q=>has(q,['ECONOMIA'])))||(x.id==='PER-074'&&others(p).some(q=>has(q,['CIVIL'])))||(x.id==='PER-083'&&cnt(p,['COLETIVO'])>=2)||(x.id==='PER-068'&&Math.random()<.5);
+
 
 function itemTxt(it){
   if(it.k==='corr')return `a Corrupção de ${D[it.x.id].n} por ${who(it.p)}`;
@@ -1717,12 +2015,13 @@ function threatTo(it,q){
   if(it.c.tgItem&&!it.c.tgItem.cancel&&it.c.tgItem.p===q)return true;
   return null;
 }
-function respOpts(q){return q.hand.filter(y=>D[y.id].k==='aca'&&cost(D[y.id],q)<=avail(q)&&(y.id!=='A01'||q.field.some(isPer)))}
+function respOpts(q){return q.hand.filter(y=>D[y.id].k==='aca'&&y.id!=='A25'&&cost(D[y.id],q)<=avail(q)&&(y.id!=='A01'||q.field.some(isPer)))}
 function botResp(q){
   const top=G.stack[G.stack.length-1],th=threatTo(top,q);if(!th)return null;
   const ys=respOpts(q);
   if(top.k==='aca'&&['A22','A23'].includes(top.x.id)){const dv=ys.find(y=>y.id==='A50');if(dv)return dv}
   const v=ys.find(y=>y.id==='A23')||ys.find(y=>y.id==='A22')||(top.k==='aca'&&(D[top.x.id].c||0)<=2?ys.find(y=>y.id==='A51'):null);if(v)return v;
+  if(th===true&&top.k==='aca'){const n=ys.find(y=>y.id==='ACA-034');if(n)return n}
   if(th!==true&&isPer(th))return ys.find(y=>y.id==='A01')||null;
   return null;
 }
@@ -1763,8 +2062,9 @@ async function respWindow(){
 async function resolveItem(it){
   if(it.cancel){if(it.k==='aca'){it.p.deck.push(it.x);log(`${D[it.x.id].n} foi anulada e não faz efeito.`)}else log(`A Corrupção de ${D[it.x.id].n} foi anulada. A Energia gasta não volta.`);render();await wait(300);return}
   if(it.k==='corr')return corrResolve(it);
+  G.shield=it.shield||null;G.curCard=it.x.id;
   G.inAct=it.p;try{await (NET.on&&it.p.human?asSeat(it.p,()=>EF[it.x.id].ac(it.c)):EF[it.x.id].ac(it.c))}finally{G.inAct=null}
-  it.p.deck.push(it.x);render();
+  G.shield=null;G.curCard=null;it.p.deck.push(it.x);render();
 }
 async function stackRun(it){
   if(G.stack&&G.stack.length){await resolveItem(it);return}
@@ -1773,7 +2073,7 @@ async function stackRun(it){
     await respWindow();
     if(G.stack.length>1)log('A pilha começa a resolver, da última carta para a primeira.');
     while(G.stack.length&&!G.over){const t=G.stack.pop();await resolveItem(t)}
-  }finally{G.stack=[]}
+  }finally{G.stack=[];G.shield=null;G.curCard=null}
 }
 function returnAway(){for(const q of G.p){if(q.away&&q.away.length){for(const t of q.away){q.field.push(t);log(`${D[t.id].n} voltou para o campo ${de(q)}.`)}q.away=[]}}}
 
@@ -1783,15 +2083,14 @@ function corrCost(x,by){
   if(x.cd===G.tn)c=Math.max(1,c-3);
   if(x.half===G.tn&&d.cl==='POLÍTICO')c=Math.ceil(c/2);
   if(d.cl==='POLÍTICO'&&L('I02')>=2&&by.i02!==G.tn)c=Math.max(1,c-2);
+  c=corrExtra(x,by,c);
   return c;
 }
 function canCorrupt(x,by){
   const d=D[x.id],o=owner(x);
   if(!isPer(x)||!o||o===by)return{ok:false,why:'Só dá para corromper Personagem do campo do outro jogador.'};
   if(d.co==null)return{ok:false,why:'Esta carta é INCORRUPTÍVEL.'};
-  if(d.cl==='JUDICIÁRIO'&&inP('I05'))return{ok:false,why:'O Sistema Judiciário está na Praça: cartas JUDICIÁRIO não podem ser corrompidas.'};
-  if(d.cl==='JUDICIÁRIO'&&o.field.some(y=>y.id==='P66'))return{ok:false,why:'O Ministro do STF protege os Personagens JUDICIÁRIO deste jogador.'};
-  if(x.id!=='P64'&&o.field.some(y=>y.id==='P64'&&!y.t))return{ok:false,why:'O Desembargador Garantista está desvirado e protege os outros Personagens deste jogador.'};
+  {const b=corrBlock(x,o);if(b)return{ok:false,why:b}}
   if(G.over||G.cur!==by.i||G.phase!=='acao')return{ok:false,why:'Você corrompe no seu turno, na fase de Ação.'};
   const c=corrCost(x,by),a=avail(by);
   if(c>a)return{ok:false,why:`Falta Energia: corromper esta carta custa ${c} e você tem ${a} disponível.`};
@@ -1801,7 +2100,7 @@ async function corrupt(p,x){
   const d=D[x.id],o=owner(x),cc=canCorrupt(x,p);if(!cc.ok)return false;
   if(p!==disp())await popCard(x.id,`${Who(p)} corrompe ${o===disp()&&!NET.on?'uma carta sua':'uma carta '+de(o)}`,1500);else hostPop(x.id,`${Who(p)} corrompe uma carta ${de(o)}`);
   log(`${Who(p)} paga ${cc.c} de Energia para corromper ${d.n}.`);
-  await payCost(p,cc.c);
+  await payCost(p,cc.c);if(p.ass===G.tn)p.ass=null;
   if(d.cl==='POLÍTICO'&&L('I02')>=2&&p.i02!==G.tn)p.i02=G.tn;
   if(L('I05')>=2&&o.i05!==G.tn&&avail(o)>=2){
     let v;
@@ -1819,25 +2118,29 @@ async function corrResolve(it){
   log(you(p)?`${d.n} agora joga do seu lado. Chega virada.`:`${Who(p)} corrompeu ${d.n}. A carta foi para o campo ${de(p)}, virada.`);
   if(x.id==='P23'||x.id==='P24'){log(`${d.n}: quem toma a carta perde 1 Apoio.`);await lose(p,1)}
   if(inP('I07')){log('Ministério Público: quem perdeu a carta ganha 1 Apoio.');await gain(o,1)}
+  if(d.cl==='JUDICIÁRIO'&&inP('INS-007')){log('CNJ: quem toma um Personagem JUDICIÁRIO perde 2 Apoio.');await lose(p,2)}
   await wait(400);
 }
 async function pfRemove(p,x){
+  if(!(L('I08')>=2&&p.i08!==G.year&&avail(p)>=4)&&L('INS-028')>=2&&p.ins028!==G.year&&avail(p)>=3)return insRemove(p,x);
   p.i08=G.year;await payCost(p,4);log(`Polícia Federal: ${D[x.id].n}, carta corrompida, saiu do jogo.`);await leave(x,'out');
 }
 
 /* ===== jogar ===== */
-async function payCost(p,n){
+async function payCost(p,n,d){
+  if(d&&d.k==='per'&&p.rt&&p.rt.length){for(const r of p.rt){if(!n)break;if(r.cls.includes(d.cl)){const t=Math.min(r.n,n);r.n-=t;n-=t}}p.rt=p.rt.filter(r=>r.n>0)}
   const t=Math.min(p.temp,n);p.temp-=t;n-=t;
   for(const e of p.energy){if(!n)break;if(!e.t){e.t=true;n--;renderSide(p);await wait(110)}}
   renderHud();
 }
 async function play(p,x,fromRect){
-  const d=D[x.id];const c0=cost(d,p);
+  const d=D[x.id];let c0=cost(d,p);
   if(d.k==='ins')return proposeInst(p,x,fromRect);
+  if(x.id==='P26')c0=await govSub(p,c0);
   p.hand.splice(p.hand.indexOf(x),1);
   if(p===disp())hostPop(x.id,d.k==='ene'?`${Who(p)} baixa Energia`:d.k==='aca'?`${Who(p)} lança uma Ação`:`${Who(p)} joga`);
   if(p!==disp()){renderOppHand();await popCard(x.id,d.k==='ene'?`${Who(p)} baixa Energia`:d.k==='aca'?`${Who(p)} lança uma Ação`:`${Who(p)} joga`,d.k==='ene'?1000:1700);fromRect=(document.querySelector(`[data-pan="${p.i}"]`)||$('#oppHand')).getBoundingClientRect()}
-  if(d.k!=='ene')await payCost(p,c0);
+  if(d.k!=='ene')await payCost(p,c0,d);
   if(d.k==='aca'){p.acts++;renderHand();await castAction(p,x,fromRect);return}
   if(d.k==='ene'){p.energy.push(x);p.pe++}
   else if(d.k==='ins')G.inst.push(x);
@@ -1854,6 +2157,7 @@ async function play(p,x,fromRect){
   await wait(p.human?(d.c>=3?1300:700):500);
   if(d.k==='ins'){const g=x.id==='I19'&&!G.fell?2:1;x.lv=0;log(`${d.n} foi erguida na Praça. Quem paga a entrada ganha +${g} Apoio.`);await gain(p,g);return}
   if(d.k==='per'&&d.c===1&&inP('I11')&&p.i11!==G.tn){p.i11=G.tn;log('Escola Pública: jogou Personagem de custo 1, compra 1 carta.');await draw(p,1)}
+  if(d.k==='per'&&d.cl==='CULTURA E ESPORTE'&&L('INS-001')>=2&&p.ins001!==G.tn){p.ins001=G.tn;log('Cultura e Patrimônio no nível 2: jogou Personagem CULTURA E ESPORTE, compra 1 carta.');await draw(p,1)}
   const ef=EF[x.id];
   if(ef&&ef.en)await ef.en({me:p,x,el});
   else if(p.human)log(`${d.n} entrou em campo.`);
@@ -1893,6 +2197,7 @@ async function proposeInst(p,x,fromRect){
   if(left>0){log(`${nm} não entrou: faltaram ${left} de Energia. Ninguém pagou nada e a carta volta para a mão de quem propôs.`);
     await headline(`${nm} não entrou na Praça`,`FALTARAM ${left} DE ENERGIA`,1700);render();return}
   for(const [q,a] of pay)await payCost(q,a);
+  x.payers=[...pay.keys()].map(q=>q.i);
   p.hand.splice(p.hand.indexOf(x),1);x.lv=0;G.inst.push(x);render();sfxCl(x.id);
   const el=elU(x.u);if(p===disp())await flyFrom(el,fromRect);
   if(el){const {x:cx,y:cy}=center(el);burst(cx,cy,'#f3efe6',32,210);if(p===disp())reveal(x.id,cx,cy)}
@@ -1920,11 +2225,11 @@ async function animCast(x,fromRect){
   }
 }
 async function tapPer(p,x,mode){
-  const d=D[x.id];x.t=true;render();
+  const d=D[x.id];x.t=true;p.taps=(p.tapT===G.tn?p.taps||0:0)+1;p.tapT=G.tn;render();
   const el=elU(x.u);await wait(380);
   const q=el?center(el):null;
-  if(mode==='ap'){const n=prodAp(x,p);q&&burst(q.x,q.y,'#74d496',10,60);await gain(p,n)}
-  else if(mode==='de'){q&&burst(q.x,q.y,'#ff6b6b',10,60);const t=await pickTarget(p),dv=deVal(x);await hurt(t,dv);if(!p.human)log(`${d.n} tirou ${dv} de Apoio de ${tgtName(t)}.`)}
+  if(mode==='ap'){let n=prodAp(x,p);q&&burst(q.x,q.y,'#74d496',10,60);if(G.mods.mil2&&d.cl==='MILITANTE'&&n>0){const r=await dice(`${Who(p)}: ${d.n} rola 2d6 (${D['EVE-066'].n})`,!p.human);if(r.s<=3){await diceSay(`<b>${r.s}</b> · deu errado: perde 1 Apoio em vez de ganhar.`,1300);await lose(p,1);return}n+=2;await diceSay(`<b>${r.s}</b> · produz +2 Apoio.`,1000)}await gain(p,n)}
+  else if(mode==='de'){q&&burst(q.x,q.y,'#ff6b6b',10,60);let t=await pickTarget(p);t=await defTarget(p,t);const dv=deVal(x);if(!t){log('Ninguém pôde receber esta Desaprovação.');return}await hurt(t,dv);if(x.id==='P59'&&t!=='mon')t.rm=G.tn;if(!p.human)log(`${d.n} tirou ${dv} de Apoio de ${tgtName(t)}.`)}
   else if(mode==='hab'){if(p!==disp())await popCard(x.id,`${Who(p)} usa a Habilidade`,1300);else hostPop(x.id,`${Who(p)} usa a Habilidade`);await EF[x.id].hab({me:p,x,el})}
 }
 
@@ -1960,10 +2265,101 @@ E60:GAIN(p=>has(p,['SAÚDE','CIVIL'])?2:1),
 E38:{loss:p=>Math.min(3,corrCnt(p)),gain:p=>corrCnt(p)?0:1,ct:[8,['JUDICIÁRIO']]},
 E56:LOSS(p=>p.field.some(x=>x.corr&&D[x.id].cl==='POLÍTICO')?3:0,[8,['POLÍTICO']])
 };
+/* Eventos novos */
+const M1=m=>({mods:m});
+Object.assign(EV,{
+E01:{loss:p=>p.field.some(x=>isPer(x)&&deVal(x)>=2)?1:0,mods:{prod:{'COMUNICAÇÃO':1,'IMPRENSA':1}}},
+E02:{loss:p=>has(p,['SEGURANÇA'])?1:0,mods:{prod:{'MILITANTE':1,'CIVIL':1}}},
+E05:{each:p=>tapAll(p,['COMUNICAÇÃO','ECONOMIA'],true)},
+E06:M1({noTapAp:['COMUNICAÇÃO','CIÊNCIA E TECNOLOGIA']}),
+E08:M1({extraDraw:1,prod:{'EDUCAÇÃO':-1,'IMPRENSA':-1}}),
+E10:{loss:p=>cnt(p,['ECONOMIA'])>=2?1:0,mods:{prod:{'COLETIVO':1}}},
+E12:{mods:{prod:{'MILITANTE':1}},once:async()=>{const w=uniqBy(q=>q.ap,true);if(!w||!evOK(w,D.E12))return;const es=w.field.filter(x=>isPer(x)&&!x.t&&D[x.id].cl==='ECONOMIA');if(!es.length)return;const t=es.sort((a,b)=>prodAp(b,w)-prodAp(a,w))[0];t.t=true;render();log(`${Who(w)} tem mais Apoio e vira ${D[t.id].n}.`)}},
+E16:{loss:p=>has(p,['IMPRENSA','JUDICIÁRIO'])?0:2},
+E17:M1({prod:{'IMPRENSA':-1}}),
+E18:{gain:p=>has(p,['IMPRENSA'])?2:0,after:async()=>{for(const p of G.p)if(has(p,['IMPRENSA'])&&p.human&&evOK(p,D.E18)){const os=others(p).filter(q=>q.hand.length);if(!os.length)continue;const o=await asSeat(p,()=>pickPlayer(p,os,'Furo Jornalístico: de quem você olha uma carta da mão?'));if(o&&!G.mods.noPeek){const x=o.hand[Math.floor(Math.random()*o.hand.length)];await asSeat(p,()=>ask(`Uma carta da mão ${de(o)}`,[{t:'Entendi',v:1,pri:true}],{card:x.id,local:false}))}}}},
+E19:{loss:p=>Math.min(2,cnt(p,['JUDICIÁRIO'])),gain:p=>has(p,['IMPRENSA'])?1:0},
+E21:{loss:p=>Math.min(2,cnt(p,['CULTURA E ESPORTE']))},
+E22:{gain:p=>has(p,['CULTURA E ESPORTE'])?2:0,after:async()=>{const w=uniqBy(q=>cnt(q,['POLÍTICO']),true);if(w&&cnt(w,['POLÍTICO'])){log(`${Who(w)} tem mais cartas POLÍTICO e perde 1.`);await evLose(w,1,D.E22)}}},
+E23:{gain:p=>Math.min(3,cnt(p,['CULTURA E ESPORTE'])),mods:{prod:{'COMUNICAÇÃO':1}}},
+E24:{gain:()=>1,loss:p=>G.inst.some(i=>D[i.id].cl==='CULTURA E ESPORTE'&&(i.payers||[]).includes(p.i))?2:0},
+E28:{gain:p=>has(p,['ECONOMIA'])?1:0,mods:{costCl:{'ECONOMIA':-1}}},
+E29:{each:async p=>{if(cnt(p,['ECONOMIA'])<2)return;await evLose(p,2,D.E29);if(p.hand.length)await ownToBottom(p,'Quebra de Bancos: escolha 1 carta da mão para descartar (vai para o fundo do baralho)')}},
+E30:{each:async p=>{await evLose(p,Math.min(2,cnt(p,['COLETIVO'])),D.E30);await draw(p,1)}},
+E32:{loss:p=>has(p,['COLETIVO'])?0:1,mods:{costCl:{'ECONOMIA':1}}},
+E34:{each:p=>freezeN(p,3,'Crise Energética')},
+E35:{loss:p=>has(p,['CIÊNCIA E TECNOLOGIA'])?0:1,mods:{noTap:['EDUCAÇÃO']}},
+E37:M1({prod:{'EDUCAÇÃO':1,'POLÍTICO':-1}}),
+E39:{after:async()=>{for(const p of G.p){if(!has(p,['JUDICIÁRIO']))continue;const cs=others(p).flatMap(q=>q.field).filter(isPer);if(!cs.length)continue;let t;
+  if(p.human)t=await asSeat(p,()=>choose(`Julgamento Histórico: ${cap(p.nm)}, escolha uma carta de outro jogador para virar e ficar suspeita`,cs,{cancel:false}));else{const o=leader(others(p));t=(o.field.filter(isPer).sort((a,b)=>prodAp(b,o)-prodAp(a,o))[0])||cs[0]}
+  t=t||cs[0];t.t=true;t.sus=true;render();log(`Julgamento Histórico: ${who(p)} escolheu ${D[t.id].n}, que vira e não desvira na próxima Manutenção.`)}}},
+E41:M1({enLess:1}),
+E42:{each:async p=>{await evLose(p,2,D.E42);freezeN(p,1,'Enchentes')}},
+E43:{each:async p=>{const e=p.hand.find(y=>D[y.id].k==='ene');if(e){p.hand.splice(p.hand.indexOf(e),1);p.deck.push(e);render();log(`${Who(p)} pôs 1 Energia da mão no fundo do baralho.`)}else await evLose(p,1,D.E43)}},
+E45:{loss:p=>has(p,['ECONOMIA'])?3:1},
+E46:M1({prod:{'MILITAR':1,'POLÍTICO':-1,'JUDICIÁRIO':-1}}),
+E47:{loss:()=>2,mods:{enLess:1}},
+E49:M1({prod:{'MILITANTE':1,'MILITAR':1,'POLÍTICO':-1}}),
+E55:{once:async()=>{if(!G.ruler){log('Ninguém deu golpe: Sanções a Regimes Autoritários sai e abre outro Evento.');return 'again'}},gain:p=>2},
+E58:{once:async()=>{const w=uniqBy(q=>q.ap,true);if(w&&evOK(w,D.E58)){log(`${Who(w)} tem mais Apoio e perde 3.`);await evLose(w,3,D.E58)}},gain:p=>has(p,['POLÍTICO','JUDICIÁRIO'])?1:0},
+'EVE-001':{once:async()=>{if(!G.fell){G.mon+=2;renderPraca();log('A Monarquia ainda está de pé e recupera 2 de Apoio.');return 'done'}},gain:p=>G.fell?Math.min(2,cnt(p,['CIVIL'])):0},
+'EVE-004':{each:async p=>{const ps=p.field.filter(isPer);if(!ps.length){await evLose(p,2,D['EVE-004']);return}const top=ps.slice().sort((a,b)=>D[b.id].c-D[a.id].c)[0];let v;
+  if(p.human)v=await asSeat(p,()=>ask(`Acidente Nuclear: o que ${cap(p.nm)} prefere?`,[{t:'Perder 2 Apoio',v:'ap',pri:true},{t:`Pôr ${D[top.id].n} no fundo do baralho`,v:'card'}],{card:'EVE-004'}));else v=D[top.id].c<=2?'card':'ap';
+  if(v==='card'){await leave(top,'bottom');log(`${Who(p)} pôs ${D[top.id].n} no fundo do baralho.`)}else await evLose(p,2,D['EVE-004'])}},
+'EVE-008':{each:async p=>{const n=Math.min(2,cnt(p,['CIÊNCIA E TECNOLOGIA']));if(n)await draw(p,n)}},
+'EVE-009':{gain:p=>has(p,['CIÊNCIA E TECNOLOGIA','SAÚDE'])?2:0},
+'EVE-013':M1({hooks:['EVE-013']}),
+'EVE-018':{each:async p=>{const ps=p.field.filter(isPer);if(!ps.length)return;const ch=G.p[(p.i+1)%G.p.length];let t;
+  if(ch.human&&ch!==p)t=await asSeat(ch,()=>choose(`Deepfake: ${cap(ch.nm)}, qual Personagem ${de(p)} fica suspeito neste ano?`,ps,{cancel:false}));else t=ps.slice().sort((a,b)=>prodAp(b,p)-prodAp(a,p))[0];
+  t=t||ps[0];t.df=G.year;render();log(`Deepfake: ${D[t.id].n} ${de(p)} fica suspeito neste ano (não produz Apoio nem usa Habilidade).`)}},
+'EVE-021':{gain:p=>Math.min(3,cnt(p,['CULTURA E ESPORTE'])),loss:p=>has(p,['ECONOMIA'])?1:0},
+'EVE-027':{loss:p=>has(p,['ECONOMIA'])?1:0,mods:{corr:2}},
+'EVE-029':M1({hooks:['EVE-029']}),
+'EVE-030':{gain:p=>has(p,['MEIO AMBIENTE'])?1:0,mods:{prod:{'ECONOMIA':-1}}},
+'EVE-031':{each:async p=>{if(avail(p)<2)return;let v;if(p.human)v=await asSeat(p,()=>ask(`Bolha das Criptomoedas: ${cap(p.nm)} quer pagar 2 Energia para ganhar 3 Apoio? No fim do ano, rola 2d6: com 2 a 6, perde 4.`,[{t:'Apostar (⚡2)',v:'yes'},{t:'Não apostar',v:'no',pri:true}],{card:'EVE-031'}));else v=avail(p)>=3&&Math.random()<.5?'yes':'no';
+  if(v==='yes'){await payCost(p,2);await gain(p,3);(G.crypto=G.crypto||[]).push(p.i);log(`${Who(p)} apostou nas criptomoedas.`)}}},
+'EVE-034':{loss:p=>has(p,['COLETIVO'])?0:1,mods:{noGen:true}},
+'EVE-035':{each:async p=>{const e=p.deck.find(y=>D[y.id].k==='ene');if(e){p.deck.splice(p.deck.indexOf(e),1);shuffle(p.deck);e.t=true;p.energy.push(e);render();log(`${Who(p)} pôs uma Energia do baralho em campo, virada.`)}if(has(p,['MEIO AMBIENTE']))await evLose(p,1,D['EVE-035'])}},
+'EVE-036':{once:async()=>{const v=G.p.map(q=>cnt(q,['ECONOMIA'])),mx=Math.max(...v);if(!mx)return;const ws=G.p.filter((q,i)=>v[i]===mx);for(const w of ws){log(`Fuga de Capitais: ${who(w)} perde ${ws.length>1?2:3}.`);await evLose(w,ws.length>1?2:3,D['EVE-036'])}}},
+'EVE-037':{loss:p=>Math.floor(p.ap/5)},
+'EVE-042':{each:p=>tapAll(p,['ECONOMIA'],true)},
+'EVE-045':{once:async()=>{const v=G.p.map(q=>cnt(q,['EDUCAÇÃO'])),mx=Math.max(...v),mn=Math.min(...v);if(mx===mn)return;const w=uniqBy(q=>cnt(q,['EDUCAÇÃO']),true),l=uniqBy(q=>cnt(q,['EDUCAÇÃO']),false);if(w&&evOK(w,D['EVE-045']))await gain(w,2);if(l&&l!==w)await evLose(l,1,D['EVE-045'])}},
+'EVE-051':{each:async p=>{if(!p.hand.length)return;const bad=y=>['POLÍTICO','MILITAR'].includes(D[y.id].cl);let x;if(p.human)x=await asSeat(p,()=>choose(`Vazamentos Diplomáticos: ${cap(p.nm)}, qual carta da mão você revela?`,p.hand,{cancel:false}));else x=p.hand.find(y=>!bad(y))||p.hand[0];x=x||p.hand[0];
+  log(`${Who(p)} revelou ${D[x.id].n}.`);if(bad(x))await evLose(p,1,D['EVE-051'])}},
+'EVE-052':{loss:p=>Math.min(2,cnt(p,['JUDICIÁRIO'])),mods:{judFree:true}},
+'EVE-057':{loss:p=>has(p,['ECONOMIA'])?2:0,gain:p=>has(p,['MEIO AMBIENTE'])?1:0},
+'EVE-058':{loss:p=>{const n=Math.min(2,cnt(p,['CIVIL']));return Math.max(0,n-(n&&has(p,['SAÚDE','SEGURANÇA'])?1:0))}},
+'EVE-063':M1({prod:{'ECONOMIA':-1,'COLETIVO':-1}}),
+'EVE-064':{loss:p=>has(p,['SAÚDE','SEGURANÇA'])?1:2},
+'EVE-066':M1({mil2:true}),
+'EVE-072':{loss:p=>Math.min(2,cnt(p,['COMUNICAÇÃO','IMPRENSA']))},
+'EVE-074':{loss:p=>p.field.some(x=>x.corr&&D[x.id].cl==='POLÍTICO')?2:0,gain:p=>has(p,['JUDICIÁRIO','IMPRENSA'])?1:0},
+'EVE-075':{loss:p=>has(p,['MILITAR','POLÍTICO'])?0:1,mods:{prod:{'MILITAR':1}}},
+'EVE-076':{once:async()=>{const ps=G.p.filter(q=>evOK(q,D['EVE-076']));if(!ps.length)return;const rs=[];for(const q of ps)rs.push(await rollP(q,`${Who(q)} rola 2d6 (Pesquisa Eleitoral)`));const mx=Math.max(...rs),mn=Math.min(...rs);if(mx===mn){log('Pesquisa Eleitoral: todos empataram.');return}for(let k=0;k<ps.length;k++){if(rs[k]===mx)await gain(ps[k],3);else if(rs[k]===mn)await evLose(ps[k],1,D['EVE-076'])}}},
+'EVE-078':M1({costCl:{'ECONOMIA':1},prod:{'COLETIVO':1}}),
+'EVE-079':{once:async()=>{const ps=G.p.filter(q=>evOK(q,D['EVE-079']));const vs=[];for(const q of ps){let v;if(q.human)v=await asSeat(q,()=>ask(`Referendo de Saída: ${cap(q.nm)}, qual é o seu voto secreto?`,[{t:'FICAR',v:'F',pri:true},{t:'SAIR',v:'S'}],{card:'EVE-079'}));else v=Math.random()<.5?'F':'S';vs.push(v||'F')}
+  const f=vs.filter(v=>v==='F').length,s=vs.length-f;log(`Referendo de Saída: FICAR ${f}, SAIR ${s}.`);if(f===s)return;const win=f>s?'F':'S';for(let k=0;k<ps.length;k++){if(vs[k]===win)await gain(ps[k],1);else await evLose(ps[k],1,D['EVE-079'])}}},
+'EVE-082':{loss:p=>has(p,['SAÚDE'])?1:2,after:async()=>{for(const i of G.inst)if(D[i.id].cl==='SAÚDE'&&(i.lv||0)>0){i.lv--;log(`${D[i.id].n} perdeu 1 nível de reforço.`)}render()}},
+'EVE-083':{loss:p=>has(p,['SAÚDE'])?1:2},
+'EVE-084':M1({hooks:['EVE-084']}),
+'EVE-085':M1({burn:true}),
+'EVE-086':{once:async()=>{G.p.forEach(q=>q.fullUn=true);log('Na próxima Manutenção, cada jogador desvira todas as cartas, inclusive as empenhadas e as suspeitas.')}},
+'EVE-088':M1({ebola:true}),
+'EVE-089':{loss:p=>has(p,['COMUNICAÇÃO'])?1:0,mods:{noPeek:true}},
+'EVE-091':{loss:p=>has(p,['SEGURANÇA','SAÚDE'])?0:2},
+'EVE-093':{each:async p=>{const l=G.p[(p.i+1)%G.p.length];if(l!==p&&l.human&&p.hand.length&&!G.mods.noPeek){const xs=shuffle(p.hand.slice()).slice(0,2);await asSeat(l,()=>choose(`Sequestro de Dados: 2 cartas da mão ${de(p)} (só para olhar)`,xs,{cancel:true}))}await evLose(p,1,D['EVE-093'])}},
+'EVE-094':M1({prod:{'SEGURANÇA':1,'CIVIL':-1}}),
+'EVE-095':{each:async p=>{await evLose(p,Math.min(2,cnt(p,['CIVIL','EDUCAÇÃO'])),D['EVE-095']);if(has(p,['CIÊNCIA E TECNOLOGIA']))await draw(p,1)}},
+'EVE-096':{gain:p=>has(p,['POLÍTICO'])?1:0,mods:{prod:{'MILITAR':-1}}}
+});
+
 function addMods(m){
   if(!m)return;const M=G.mods;
   for(const k in m.prod||{})M.prod[k]=(M.prod[k]||0)+m.prod[k];
-  M.noTapAp.push(...(m.noTapAp||[]));M.noHab.push(...(m.noHab||[]));M.cost+=m.cost||0;M.extraDraw+=m.extraDraw||0;
+  for(const k in m.costCl||{})M.costCl[k]=(M.costCl[k]||0)+m.costCl[k];
+  for(const k of ['noTapAp','noHab','noTap','hooks'])if(m[k])M[k].push(...m[k]);
+  for(const k of ['cost','extraDraw','corr','enLess','enter'])M[k]+=m[k]||0;
+  for(const k of ['noGen','noPeek','burn','mil2','ebola','judFree'])if(m[k])M[k]=true;
 }
 const evRed=p=>p.field.filter(y=>y.id==='P38'||y.id==='P37'||y.id==='P76').length+(L('I14')>=2?1:0);
 async function contain(p,id,loss,ct){
@@ -1978,7 +2374,7 @@ async function contain(p,id,loss,ct){
   return nl;
 }
 async function applyEvent(x){
-  const id=x.id,e=EV[id],d=D[id];
+  const id=x.id,e=EV[id]||{},d=D[id];
   G.snap=G.p.map(q=>q.ap);
   const prot=G.inst.find(i=>(i.lv||0)>=3&&D[i.id].cl===d.cl);
   if(prot){log(`${D[prot.id].n} no nível 3: este Evento ${d.cl} não causa efeitos negativos.`);
@@ -1990,9 +2386,10 @@ async function applyEvent(x){
     if(!G.fell){await monLose(3);return}
     log('A Monarquia já caiu: o Escândalo na Casa Real sai e abre outro Evento.');return 'again';
   }
+  if(e.once){const r=await e.once();if(G.over)return;if(r==='again')return 'again';if(r==='done')return}
   for(const p of G.p){
     if(isRuler(p)){log(`${Who(p)} está no poder e é imune a este Evento.`);continue}
-    if(p.field.some(y=>y.id==='P73')&&d.cl==='MEIO AMBIENTE'){log('O Brigadista Voluntário protege contra Eventos MEIO AMBIENTE.');continue}
+    {const im=evImmune(p,d);if(im){log(im);continue}}
     if(e.special==='viral'){await roll({me:p,x},[R(2,6,'Ninguém dançou','nada acontece.',NO),R(7,11,'Dançou junto','ganhe 1 Apoio.',GA(1)),R(12,12,'Virou hit','ganhe 3 Apoio.',GA(3))],'Fenômeno Viral');continue}
     if(e.special==='caminhao'){
       let v;
@@ -2000,20 +2397,17 @@ async function applyEvent(x){
       else v=p.hand.length>4?'card':'ap';
       if(v==='card'){let c;if(p.human)c=await asSeat(p,()=>choose('Escolha a carta que vai para o fundo do baralho',p.hand,{cancel:false}));else c=p.hand.slice().sort((a,b)=>(D[a.id].c||0)-(D[b.id].c||0))[0];
         p.hand.splice(p.hand.indexOf(c),1);p.deck.push(c);render();log(you(p)?`${D[c.id].n} foi para o fundo do baralho.`:`${Who(p)} pôs 1 carta da mão no fundo do baralho.`)}
-      else{let l=await contain(p,id,2,e.ct);l=Math.max(0,l-evRed(p));await lose(p,l)}
+      else await evLose(p,2,d);
       continue;
     }
+    if(e.each){await e.each(p);if(G.over)return;continue}
     let loss=e.loss?e.loss(p):0,g=e.gain?e.gain(p):0;
-    if(loss>0){
-      loss=await contain(p,id,loss,e.ct);
-      {const rd=evRed(p);if(loss&&rd){loss=Math.max(0,loss-rd);log(`Perde ${rd} a menos com o Evento (proteções em campo).`)}}
-      if(loss&&d.cl==='SAÚDE'&&inP('I12')){loss--;log('SUS: perde 1 a menos.')}
-      if(loss&&d.cl==='MEIO AMBIENTE'&&inP('I13')){loss--;log('Ibama: perde 1 a menos.')}
-      if(loss&&d.cl==='ECONOMIA'&&G.inst.some(i=>i.id==='I01')){loss=Math.max(0,loss-2);log('Banco Central: a perda caiu 2.')}
-      if(loss)await lose(p,loss);
-    }
+    if(loss>0)await evLose(p,loss,d);
+    if(G.over)return;
     if(g)await gain(p,g);
+    if(G.over)return;
   }
+  if(e.after)await e.after();
 }
 async function openEvents(){
   G.events=[];G.mods=newMods();render();
@@ -2025,7 +2419,7 @@ async function openEvents(){
     if(el&&!reduce)await el.animate([{transform:`translateX(${from.left-el.getBoundingClientRect().left}px) rotateY(180deg)`,filter:'brightness(.3)'},{transform:'translateX(0) rotateY(0)',filter:'brightness(1)'}],{duration:650,easing:'cubic-bezier(.3,.8,.3,1)'}).finished;
     bloom(id);sfx('evento');await headline(d.n,`PLANTÃO · ${d.y} · EVENTO ${n+1} DE 2`,2400);
     await ask(`Evento ${n+1} de 2 · vale para todos`,[{t:'Aplicar o Evento',v:1,pri:true}],{card:id,pub:true});
-    const r=await applyEvent(x);
+    const r=(await peaceAccord(x))?null:await applyEvent(x);
     if(G.over)return;
     if(r==='again'){G.events.pop();renderPraca();continue}
     n++;render();
@@ -2047,10 +2441,13 @@ async function startTurn(p){
   await headline(you(p)?(humans().length>1?`Turno de ${cap(p.nm)}`:'Seu turno'):`Turno ${de(p)}`,`ANO ${G.year} · ${G.ruler?(you(rulerP())?'VOCÊ':cap(rulerP().nm).toUpperCase())+' NO PODER'+' · FALTA'+(ruleLeft()>1?'M ':' ')+ruleLeft()+' RODADA'+(ruleLeft()>1?'S':''):G.fell?'FASE 2 · GOLPE':'FASE 1 · ALIANÇA'}`,1500);
   let held=0;
   let lk=0;
-  for(const x of [...p.field,...p.energy]){if(x.lock){lk++;continue}if(x.sus&&x.t){x.sus=false;held++;continue}x.sus=false;x.t=false}
-  p.temp=0;p.pe=0;render();
+  const fu=p.fullUn;p.fullUn=false;
+  for(const x of [...p.field,...p.energy]){if(fu){x.lock=false;x.sus=false;x.frz=false;x.t=false;continue}if(x.lock){lk++;continue}if(x.frz)continue;if(x.sus&&x.t){x.sus=false;held++;continue}x.sus=false;x.t=false}
+  if(fu)log(`${Who(p)} desvirou todas as cartas.`);
+  p.temp=0;p.pe=0;p.rt=[];render();
   if(lk&&p.human)log(`${lk} carta${lk>1?'s':''} empenhada${lk>1?'s':''} pelo reforço não desvir${lk>1?'am':'a'} até a passagem de ano.`);
   if(held)log(`${held} carta${held>1?'s':''} suspeita${held>1?'s':''} não desvirou.`);
+  await turnHooks(p);if(G.over)return;
   await wait(500);
   setPhase('compra');
   const firstTurn=G.year===1&&G.turnsInRound===0;
@@ -2074,7 +2471,8 @@ async function endTurn(p){
     else x=p.hand.slice().sort((a,b)=>(D[a.id].k==='ene'?-1:0)-(D[b.id].k==='ene'?-1:0)||(D[a.id].c||0)-(D[b.id].c||0))[0];
     p.hand.splice(p.hand.indexOf(x),1);p.deck.push(x);render();
   }
-  returnAway();p.temp=0;render();await wait(300);
+  if(G.mods.burn&&p.tapT===G.tn&&p.taps>=3){log(`${D['EVE-085'].n}: ${who(p)} virou ${p.taps} cartas neste turno e perde 1.`);await lose(p,1)}
+  returnAway();p.temp=0;p.rt=[];render();await wait(300);
   G.turnsInRound++;
   if(G.turnsInRound>=G.p.length){G.turnsInRound=0;await yearPass();if(G.over)return}
   if(G.over||!G.p.includes(p))return;
@@ -2099,18 +2497,19 @@ async function survival(p){
     G.ruler=null;G.fellYear=G.year;G.surv=false;
     const t=$('#table');t.classList&&t.classList.remove('coup');
     await headline(`${Who(p)} foi derrubado`,'NOVOS GOLPES PODEM SER DECLARADOS',2200);
-    log(`${Who(p)} caiu. Agora qualquer jogador pode tentar um novo golpe. Se passarem 6 anos sem golpe bem-sucedido, a Monarquia volta.`);render()}
+    log(`${Who(p)} caiu. Agora qualquer jogador pode tentar um novo golpe. Se passarem 8 anos sem golpe bem-sucedido, a Monarquia volta.`);render()}
 }
 async function yearPass(){
+  await cryptoEnd();if(G.over)return;
   G.year++;
-  if(G.fell&&!G.ruler&&G.year-G.fellYear>=6)return gameOver('A Monarquia voltou','Passaram 6 anos sem golpe depois da queda. Pela planilha, a Coroa volta e todos perdem.');
+  if(G.fell&&!G.ruler&&G.year-G.fellYear>=8)return gameOver('A Monarquia voltou','Passaram 8 anos sem golpe bem-sucedido depois da queda. A Coroa volta e todos perdem.');
   await headline(`Ano ${G.year}`,G.inst.length?'PASSAGEM DE ANO · REFORÇOS E 2 EVENTOS':'PASSAGEM DE ANO · ABREM 2 EVENTOS',2200);
   await tributo();if(G.over)return;
   await reforcos();if(G.over)return;
   await yearStart();if(G.over)return;
   await openEvents();
 }
-const lvNeed=(i,n)=>n===1?0:n===3?4:i.id==='I08'?4:i.id==='I14'?2:3;
+const lvNeed=(i,n)=>{if(n===1)return 0;const b=n===3?4:i.id==='I08'?4:i.id==='I14'?2:3;return Math.max(1,b-(G.mods&&G.mods.enter?1:0))};
 const freePer=p=>p.field.filter(x=>isPer(x)&&!x.lock);
 const freeEn=p=>p.energy.filter(x=>!x.lock);
 function canLv(p,i,n){if(n===1){const cl=D[i.id].cl;return freePer(p).filter(x=>D[x.id].cl===cl).length>=2||freePer(p).length>=3}return freeEn(p).length>=lvNeed(i,n)}
@@ -2129,7 +2528,7 @@ async function payLv(p,i,n){
   log(`${Who(p)} reforçou ${D[i.id].n}: agora está no nível ${n}. O nível vale para todos e continua nos próximos anos; as cartas empenhadas ficam viradas até a próxima passagem de ano.`);
   await wait(500);
 }
-const lvU=(q,n)=>n===1?freePer(q):freeEn(q);
+const lvU=(q,n)=>inP('INS-030')&&corrCnt(q)>=3?[]:n===1?freePer(q):freeEn(q);
 function lvLeft(i,n,ch){if(n===1){const cl=D[i.id].cl,k=ch.filter(x=>D[x.id].cl===cl).length;return Math.max(0,Math.min(2-k,3-ch.length))}return Math.max(0,lvNeed(i,n)-ch.length)}
 function lvReach(i,n){return lvLeft(i,n,G.p.flatMap(q=>lvU(q,n)))===0}
 function lvUnitsTxt(n,k){return n===1?`${k} Personage${k>1?'ns':'m'}`:`${k} Energia${k>1?'s':''}`}
@@ -2181,7 +2580,7 @@ function botPickLv(p,cand){
   return ok.sort((a,b)=>sc(b)-sc(a))[0].i;
 }
 async function reforcos(){
-  for(const p of G.p)for(const x of [...p.field,...p.energy])x.lock=false;
+  for(const p of G.p)for(const x of [...p.field,...p.energy]){x.lock=false;x.frz=false}
   if(!G.inst.length)return;
   render();
   for(let k=0;k<G.p.length;k++){const p=G.p[(G.first+k)%G.p.length];
@@ -2213,6 +2612,7 @@ async function lvMaxAnim(i){
 }
 async function yearStart(){
   const uniq=(f,big)=>{const v=G.p.map(f),t=big?Math.max(...v):Math.min(...v);return v.filter(a=>a===t).length===1?G.p[v.indexOf(t)]:null};
+  await yearStartPF2(uniq);if(G.over)return;
   if(inP('I03')){const w=uniq(q=>cnt(q,['POLÍTICO']),true);if(w){log(`Presidência da República: ${who(w)} tem mais POLÍTICO e ganha 1.`);await gain(w,1)}}
   if(inP('I16')){const w=uniq(q=>q.ap,false);if(w){log(`Igrejas: ${who(w)} tem menos Apoio e ganha 2.`);await gain(w,2)}}
   if(L('I12')>=2)for(const p of G.p)if(has(p,['SAÚDE'])){log(`SUS no nível 2: ${who(p)} ganha 1.`);await gain(p,1)}
@@ -2228,7 +2628,7 @@ async function yearStart(){
 async function golpe(p){
   if(G.ruler||G.over)return;
   G.busy=true;renderHud();
-  const im=instMod(p.reg),ob=objBonus(p),md=im+ob;p.regShown=true;sfx('golpe');
+  const im=instModP(p),ob=objBonus(p),md=im+ob;p.regShown=true;sfx('golpe');
   await headline(`${Who(p)} declarou o golpe ${p.reg==='Monarquia'?'pela Monarquia':p.reg==='Partido Único'?'de Partido Único':p.reg.toLowerCase()}`,`GASTA ${GOLPE_COST} APOIO · 2D6 ${sg(md)} PRECISA DAR 8`,2400);
   log(`Modificadores do golpe: Instituições no nível 3 ${sg(im)}${instRaw(p.reg)!==im?' (teto de 3)':''}; objetivo (${objN(p)} cartas ${REGS[p.reg].join(' ou ')}) ${sg(ob)}.`);
   p.ap-=GOLPE_COST;renderHud();
@@ -2252,18 +2652,20 @@ function gameOver(t,m){
 /* ===== computador ===== */
 function botWants(x,p){
   const d=D[x.id],e=EF[x.id],os=others(p);
-  if(d.k==='aca'){if(e&&e.need&&!e.need(os,p))return false;if(['A29','A14','A28','A01','A22','A23','A50','A51'].includes(x.id))return false;return true}
+  if(d.k==='aca'){if(e&&e.need&&!e.need(os,p))return false;if(['A29','A14','A28','A01','A22','A23','A50','A51','A21','A25','ACA-034','ACA-022'].includes(x.id))return false;return true}
   return true;
 }
 async function botTurn(p){
   await wait(500);
+  if(G.fell&&!G.ruler&&p.ap>=GOLPE_COST&&golpeMod(p)<3){const a=p.hand.find(y=>y.id==='A21');if(a&&cost(D.A21,p)<=avail(p)){await play(p,a);if(G.over||!G.p.includes(p))return}}
   if(G.fell&&!G.ruler&&p.ap>=GOLPE_COST&&(golpeMod(p)>=-1||p.ap>=GOLPE_COST+6)){await golpe(p);if(G.over||!G.p.includes(p))return}
-  for(let k=0;k<2;k++){const en=p.hand.find(x=>D[x.id].k==='ene');if(!en||p.pe>=maxEn())break;await play(p,en);if(G.over||!G.p.includes(p))return;await wait(300)}
+  for(let k=0;k<3;k++){const en=p.hand.find(x=>D[x.id].k==='ene');if(!en||p.pe>=maxEn(p))break;await play(p,en);if(G.over||!G.p.includes(p))return;await wait(300)}
   if(G.fell&&Math.random()<.6){const cs=others(p).flatMap(q=>q.field).filter(x=>canCorrupt(x,p).ok&&(D[x.id].ap+D[x.id].de)>=2).sort((a,b)=>D[b.id].c-D[a.id].c);if(cs.length){await corrupt(p,cs[0]);if(G.over||!G.p.includes(p))return;await wait(300)}}
   if(L('I08')>=2&&p.i08!==G.year&&avail(p)>=5){const t=others(p).flatMap(q=>q.field).find(x=>x.corr&&D[x.id].c>=3);if(t){await pfRemove(p,t);await wait(300)}}
+  if(L('INS-028')>=2&&p.ins028!==G.year&&avail(p)>=4){const t=others(p).flatMap(q=>q.field).find(x=>x.corr&&D[x.id].c>=3);if(t){await insRemove(p,t);if(G.over||!G.p.includes(p))return;await wait(300)}}
   for(let g=0;g<10;g++){
     const tbl=G.p.reduce((t,q)=>t+avail(q),0);
-    const cs=p.hand.filter(x=>D[x.id].k!=='ene'&&(D[x.id].k==='ins'?x.propT!==G.tn&&cost(D[x.id],p)<=tbl:cost(D[x.id],p)<=avail(p))&&botWants(x,p));
+    const cs=p.hand.filter(x=>D[x.id].k!=='ene'&&(D[x.id].k==='ins'?x.propT!==G.tn&&cost(D[x.id],p)<=tbl:cost(D[x.id],p)<=availFor(p,D[x.id]))&&botWants(x,p));
     if(!cs.length)break;
     const oc=x=>D[x.id].k==='per'&&REGS[p.reg].includes(D[x.id].cl);
     cs.sort((a,b)=>(D[b.id].k==='ins')-(D[a.id].k==='ins')||oc(b)-oc(a)||(D[b.id].k==='per')-(D[a.id].k==='per')||cost(D[b.id],p)-cost(D[a.id],p));
@@ -2274,8 +2676,8 @@ async function botTurn(p){
     if(x.t||!p.field.includes(x)||!isPer(x))continue;
     const d=D[x.id],ap=canTapAp(x)?prodAp(x,p):0;
     let mode=null;
-    const dv=deVal(x);
-    if(canHab(x)&&(['P28','P49','P54','P72'].includes(x.id)||(x.id==='P60'&&others(p).some(q=>corrCnt(q)>0))))mode='hab';
+    const dv=canTapDe(x)?deVal(x):0;
+    if(canHab(x)&&(['P28','P49','P54','P72'].includes(x.id)||botHabPF2(x,p)||(x.id==='P60'&&others(p).some(q=>corrCnt(q)>0))))mode='hab';
     else if(!G.fell)mode=dv>0&&(dv>=ap||Math.random()<.5)?'de':ap>0?'ap':dv>0?'de':null;
     else mode=dv>ap?'de':ap>0?'ap':dv>0?'de':null;
     if(!mode)continue;
@@ -2284,13 +2686,14 @@ async function botTurn(p){
 }
 
 /* ===== janela da carta ===== */
+const NOTYET2={'INS-028':'O efeito ∞ já vale sempre nesta versão, porque carta que sai do jogo não volta mais.','INS-012':'O efeito ∞ conta por rodada: quem tem menos Apoio só recebe Desaprovação de um jogador por rodada.'};
 const NOTYET={I01:'O nível 2 (compra extra das cartas ECONOMIA) ainda não funciona nesta versão.',I03:'O nível 2 (anular um Evento) ainda não funciona nesta versão.',I18:'O nível 2 (Eventos de Energia) ainda não funciona nesta versão.',I20:'O efeito ∞ (Eventos do exterior) e o nível 2 (anular perda) ainda não funcionam nesta versão.'};
 function cardMenu(u){
   const f=findU(u);if(!f)return null;
   const {x,p,z}=f,d=D[x.id];
   const myAct=G.cur===G.view&&G.phase==='acao'&&!G.busy&&!G.over;
   const notes=[];const opts=[];
-  if(d.k==='ins'){if(z==='inst')notes.push(`Nível agora: ${x.lv||0}. O reforço acontece na passagem de ano.`);if(NOTYET[x.id])notes.push(NOTYET[x.id]);notes.push(D[x.id].gm?`No nível 3, muda a rolagem do golpe conforme o regime: ${D[x.id].gm}.`:'')}
+  if(d.k==='ins'){if(z==='inst')notes.push(`Nível agora: ${x.lv||0}. O reforço acontece na passagem de ano.`);if(NOTYET[x.id])notes.push(NOTYET[x.id]);if(NOTYET2[x.id])notes.push(NOTYET2[x.id]);notes.push(D[x.id].gm?`No nível 3, muda a rolagem do golpe conforme o regime: ${D[x.id].gm}.`:'')}
   if(x.corr)notes.push('Esta carta está corrompida: veio do campo do outro jogador.');
   if(z==='hand'&&p&&p===me()){
     const cp=canPlay(x,p);
@@ -2303,7 +2706,7 @@ function cardMenu(u){
       const ap=prodAp(x,p);
       if(ap>0)opts.push({t:`Virar: ganhar ${ap} Apoio`,v:'ap',pri:true,dis:!canTapAp(x)});
       if(!canTapAp(x))notes.push('Um Evento deste ano impede esta classe de virar para produzir Apoio.');
-      if(deVal(x)>0)opts.push({t:`Virar: tirar ${deVal(x)} de Apoio`,v:'de'});
+      if(deVal(x)>0)opts.push({t:`Virar: tirar ${deVal(x)} de Apoio`,v:'de',dis:!canTapDe(x)});
       if(EF[x.id]&&EF[x.id].hab){opts.push({t:'Virar: usar a Habilidade ↻',v:'hab',pri:!ap,dis:!canHab(x)});if(!canHab(x))notes.push('Um Evento deste ano impede esta classe de usar Habilidade.')}
       notes.push('Virar é uma coisa só por turno: Apoio, Desaprovação ou Habilidade.');
     }
@@ -2311,7 +2714,8 @@ function cardMenu(u){
     if(d.co==null)notes.unshift('Esta carta é INCORRUPTÍVEL.');
     else{const cc=canCorrupt(x,me());opts.push({t:`Corromper (⚡${corrCost(x,me())})`,v:'corr',pri:true,dis:!cc.ok});
       notes.unshift(cc.ok?'Corromper: você paga a Energia e a carta vem para o seu campo, virada.':cc.why)}
-    if(x.corr&&L('I08')>=2){const ok=myAct&&me().i08!==G.year&&avail(me())>=4;opts.push({t:'Tirar do jogo (⚡4, Polícia Federal)',v:'pf',dis:!ok});if(!ok)notes.push('A Polícia Federal deixa tirar do jogo uma carta corrompida por ano, pagando 4, no seu turno.')}
+    let pfOk=false;if(x.corr&&L('I08')>=2){const ok=myAct&&me().i08!==G.year&&avail(me())>=4;pfOk=ok;opts.push({t:'Tirar do jogo (⚡4, Polícia Federal)',v:'pf',dis:!ok});if(!ok)notes.push('A Polícia Federal deixa tirar do jogo uma carta corrompida por ano, pagando 4, no seu turno.')}
+    if(x.corr&&L('INS-028')>=2&&!pfOk){const ok=myAct&&me().ins028!==G.year&&avail(me())>=3;opts.push({t:'Tirar do jogo (⚡3, Sistema Prisional)',v:'pf',dis:!ok});if(!ok)notes.push('O Sistema Prisional deixa cada jogador tirar do jogo uma carta corrompida por ano, pagando 3, no seu turno.')}
   }
   opts.push({t:'Fechar',v:null});
   return {x,p,z,opts,notes};
